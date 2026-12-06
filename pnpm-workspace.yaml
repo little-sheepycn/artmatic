@@ -23,3 +23,6 @@ permissions:
 # 性能修订要对着最新版测（见 docs/typography-perf.md §7.5），逐版本显式放行。
 minimumReleaseAgeExclude:
   - '@zumer/snapdom@3.9.0'
+
+overrides:
+  electron: 43.7.7
