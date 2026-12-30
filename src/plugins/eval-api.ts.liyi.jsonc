@@ -1,0 +1,19 @@
+// liyi v0.1 spec file
+{
+  "version": "0.1",
+  "source": "src/plugins/eval-api.ts",
+  "specs": [
+    {
+      "item": "createPluginEvalApi",
+      "reviewed": true,
+      "intent": "构建基于唯一时钟 tSec 的插件只读求值接口（curveAt/clipAt/typographyAt），直接复用宿主 resolveParam、fadeWeight 与 withCameraAt/screenFrame 并返回冻结快照。",
+      "source_span": [
+        71,
+        201
+      ],
+      "tree_path": "fn.createPluginEvalApi",
+      "source_hash": "sha256:721e8a7350b273b05191af6f4a6968bb1fa1d6277b3b32272d0d20334776c316",
+      "source_anchor": "export function createPluginEvalApi(getProject: () => Project | null): PluginEvalApi {"
+    }
+  ]
+}

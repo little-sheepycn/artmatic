@@ -1,0 +1,43 @@
+// liyi v0.1 spec file
+{
+  "version": "0.1",
+  "source": "src/ui/plugins/plugin-import.svelte.ts",
+  "specs": [
+    {
+      "item": "isBuiltinImportExtension",
+      "reviewed": true,
+      "intent": "判断文件扩展名是否属于内置媒体/字幕/字体/工程包/LUT 格式，防止插件导入器劫持内置拖放。",
+      "source_span": [
+        30,
+        34
+      ],
+      "tree_path": "fn.isBuiltinImportExtension",
+      "source_hash": "sha256:9370e9a1cc3e1ed170fd2b8b7a12beeb76c67e268aeacff5f8b401e86b9e146f",
+      "source_anchor": "export function isBuiltinImportExtension(filename: string): boolean {"
+    },
+    {
+      "item": "runPendingPluginImport",
+      "reviewed": true,
+      "intent": "按目标模式（当前工程或新建空白工程并沿用插件）调用宿主 runImporter 执行导入，关闭弹窗并提示结果。",
+      "source_span": [
+        51,
+        85
+      ],
+      "tree_path": "fn.runPendingPluginImport",
+      "source_hash": "sha256:441ae4fbe37b4a853cd1fa624bd32a02a283211eb55cc77f9d939ca8643b74fe",
+      "source_anchor": "export async function runPendingPluginImport("
+    },
+    {
+      "item": "handlePluginImportFile",
+      "reviewed": true,
+      "intent": "将非内置扩展名文件路由至匹配的插件导入器：无匹配返回 false，单匹配、无参且未要求目标工程选择时直接执行，其余弹出参数/目标选择窗。",
+      "source_span": [
+        91,
+        109
+      ],
+      "tree_path": "fn.handlePluginImportFile",
+      "source_hash": "sha256:12775cc4daaaf01293810e10efeda20e913222da93910e8e9e4b1bc23da2e00d",
+      "source_anchor": "export async function handlePluginImportFile(file: File): Promise<boolean> {"
+    }
+  ]
+}

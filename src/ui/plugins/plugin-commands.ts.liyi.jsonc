@@ -8,8 +8,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        37,
-        39
+        20,
+        22
       ],
       "tree_path": "fn.asRecord",
       "source_hash": "sha256:2c1f49819b4077626e831867d7c758e68de9c57122a110258db750c91edb0d5c",
@@ -20,8 +20,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        42,
-        44
+        25,
+        27
       ],
       "tree_path": "fn.clipArg",
       "source_hash": "sha256:4975db7699c98c7e0fab8243d3ab48b5f7c95d053e0a3a67f5aa463f5375ac6e",
@@ -32,8 +32,8 @@
       "reviewed": true,
       "intent": "提取控制平面成功结果数据，失败时抛出携带 error.message 的 Error。",
       "source_span": [
-        47,
-        50
+        30,
+        33
       ],
       "tree_path": "fn.unwrap",
       "source_hash": "sha256:6fc5f8f97545ff391b0b3d8ad4f3588a555821b2aaa7e5e2f281541afbb92107",
@@ -44,11 +44,11 @@
       "reviewed": true,
       "intent": "校验并映射排版命名空间插件命令及参数后派发至控制平面对应方法，禁止绕过控制平面直改 store。",
       "source_span": [
-        52,
-        99
+        35,
+        139
       ],
       "tree_path": "fn.runPluginCommand",
-      "source_hash": "sha256:73cdf2ec1c98e14763ed6be3b938e12ce4cbcc7bf09226f519abdcd312ccb816",
+      "source_hash": "sha256:f7688de68ae77e4bf8bf869986cd8f0bfa336cc27ec2b988ee1e505b32945537",
       "source_anchor": "export async function runPluginCommand("
     },
     {
@@ -56,10 +56,11 @@
       "reviewed": true,
       "intent": "排版类插件命令必需与可选参数键白名单表，与工具描述及协议说明共用真源。",
       "source_span": [
-        102,
-        108
+        142,
+        155
       ],
-      "source_hash": "sha256:2e465b38c599179b823f2beb2bde70a3f3dc8c9c8607eef53bf14deedfd6d8f0",
+      "tree_path": "fn.PLUGIN_COMMAND_ARGS",
+      "source_hash": "sha256:0bc1d47e39a7c21fd4d6bb030463d2b62dac277ac70c332bcc398b24fbe08f81",
       "source_anchor": "export const PLUGIN_COMMAND_ARGS: Record<PluginCommandName, { required: string[]; optional: string[] }> = {"
     },
     {
@@ -67,8 +68,8 @@
       "reviewed": true,
       "intent": "提取非空字符串 clipId 参数，缺失或非字符串时抛出 Error。",
       "source_span": [
-        112,
-        116
+        159,
+        163
       ],
       "tree_path": "fn.needClipId",
       "source_hash": "sha256:e1eb0c1c9fe393d290dc0f2e1443280ab5208e26fb912001b43a84f0e6edae70",
@@ -79,8 +80,8 @@
       "reviewed": true,
       "intent": "校验参数表值均为 number 或 string 标量并构造纯映射，出现非法值类型时抛出 Error。",
       "source_span": [
-        119,
-        129
+        166,
+        176
       ],
       "tree_path": "fn.asScalars",
       "source_hash": "sha256:fe5abaa903769d1dfc833b126e7d18ca74d02ab80e6eab91485a77d994181b4a",
@@ -91,11 +92,11 @@
       "reviewed": true,
       "intent": "校验参数后将时间轴命名空间插件命令派发至控制平面对应方法，确保撤销与校验语义同源。",
       "source_span": [
-        135,
-        178
+        195,
+        360
       ],
       "tree_path": "fn.runPluginTimelineCommand",
-      "source_hash": "sha256:43b164869c3e93b93896689d8467bca24a07f67272228a24b931cf385a8a8471",
+      "source_hash": "sha256:d1891be66969cc498e96f69bceb148e84b5c59c7d63a903b67595fd68d72ebf3",
       "source_anchor": "export async function runPluginTimelineCommand("
     },
     {
@@ -103,10 +104,11 @@
       "reviewed": true,
       "intent": "时间轴类插件命令必需与可选参数键白名单表，须与工具表同名工具保持一致。",
       "source_span": [
-        181,
-        188
+        363,
+        408
       ],
-      "source_hash": "sha256:526a2e46afac3109689cffcbd45a6235e80e3c551e6196840f98ec9f16102d85",
+      "tree_path": "fn.PLUGIN_TIMELINE_COMMAND_ARGS",
+      "source_hash": "sha256:a697957e32375e26df26afefaf37590bb752c89745d40017831d839a3944da1a",
       "source_anchor": "export const PLUGIN_TIMELINE_COMMAND_ARGS: Record<"
     }
   ]

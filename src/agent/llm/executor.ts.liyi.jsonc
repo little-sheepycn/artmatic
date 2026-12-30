@@ -8,8 +8,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        34,
-        34
+        35,
+        35
       ],
       "source_hash": "sha256:4b8fee74614cd41db8abad9d862faf1e1fae3a34ae2c579c47cc50f4e0236948",
       "source_anchor": "export const TOOL_TEXT_LIMIT = 20_000;"
@@ -19,8 +19,8 @@
       "reviewed": true,
       "intent": "将联网工具抛出的 LlmError 或普通异常转为带错误码的 ToolOutcome。",
       "source_span": [
-        37,
-        40
+        38,
+        41
       ],
       "tree_path": "fn.webError",
       "source_hash": "sha256:3c19a2b82756baefa509ec818332630ee5fafaab36cf64759340ae6f2e1f4ac3",
@@ -31,8 +31,8 @@
       "reviewed": true,
       "intent": "精简 SearchHit 供模型阅读，保留标题/URL/摘要（无则回落 snippet）/站点/日期与非负权威度，剔除 rerank 排序分。",
       "source_span": [
-        43,
-        52
+        44,
+        53
       ],
       "tree_path": "fn.compactHit",
       "source_hash": "sha256:2732e41a3bfa072b5ee33b181a114b96825231f58f71b0221f92a598a6d45f9f",
@@ -43,8 +43,8 @@
       "reviewed": true,
       "intent": "超过 TOOL_TEXT_LIMIT 时截断文本并在末尾附带截断字符数提示。",
       "source_span": [
-        54,
-        57
+        55,
+        58
       ],
       "tree_path": "fn.clip",
       "source_hash": "sha256:09525e4ecb169ae88d5a536531b79ed438deef209ad14ccfa9f9ab6f1bbb04a5",
@@ -55,8 +55,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        59,
-        61
+        60,
+        62
       ],
       "tree_path": "fn.okText",
       "source_hash": "sha256:86f6851812c90c0eb74a35af8b89c5c3e87a01f464f5870eaf879d644d8b9893",
@@ -67,8 +67,8 @@
       "reviewed": true,
       "intent": "构造成功的 ToolOutcome，并附加仅用于面板与历史的 sources 引用列表及可选按次计费标记 charge。",
       "source_span": [
-        64,
-        71
+        65,
+        72
       ],
       "tree_path": "fn.okTextWithSources",
       "source_hash": "sha256:4c2ff35ac2a3a9e59b0617ab3312d4cdaeec60298bb4abed90e487b28f80cd61",
@@ -79,8 +79,8 @@
       "reviewed": true,
       "intent": "将错误消息、机器码与可选详情序列化为标准失败 ToolOutcome（受 clip 截断保护）。",
       "source_span": [
-        73,
-        80
+        74,
+        81
       ],
       "tree_path": "fn.errText",
       "source_hash": "sha256:deea14135e97c727090332eceaf7378c5a0bab48201fde352217924fee9928ba",
@@ -91,8 +91,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        82,
-        84
+        83,
+        85
       ],
       "tree_path": "fn.unwrap",
       "source_hash": "sha256:cd7d13a57bc39e5cdd442ae2b4032aac7e454c6bdfc82070bc8973cece845690",
@@ -103,8 +103,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        86,
-        88
+        87,
+        89
       ],
       "tree_path": "fn.asRecord",
       "source_hash": "sha256:d28ea0d4a205069c3486380147f3b898457fb26549534ba73a60a7957732762a",
@@ -115,8 +115,8 @@
       "reviewed": true,
       "intent": "按 32KB 分块将二进制缓冲区转为 Latin1 字符串后进行 base64 编码。",
       "source_span": [
-        90,
-        97
+        91,
+        98
       ],
       "tree_path": "fn.bytesToBase64",
       "source_hash": "sha256:844ca84fac21485858795a04c6aab12b6e9d0c56ee5a25c6019284cbf5d44498",
@@ -127,8 +127,8 @@
       "reviewed": true,
       "intent": "从 PNG IHDR 头的大端 32 位字段（偏移 16/20）读取图片宽高，字节不足 24 返回 { w: 0, h: 0 }。",
       "source_span": [
-        100,
-        104
+        101,
+        105
       ],
       "tree_path": "fn.pngSize",
       "source_hash": "sha256:7b45817d47b6267a04b6f6ea85b9c400afddbdcd5992dbf0eb2ffe83b2c2472b",
@@ -139,8 +139,8 @@
       "reviewed": true,
       "intent": "创建临时 ObjectURL 并通过模拟点击隐藏 a[download] 触发浏览器文件下载，10 秒后释放 URL。",
       "source_span": [
-        106,
-        117
+        107,
+        118
       ],
       "tree_path": "fn.saveBlob",
       "source_hash": "sha256:9f08f176adb3018eda3acaa53306af3c44998e1b7396ef933dfc6d4de3052700",
@@ -151,8 +151,8 @@
       "reviewed": true,
       "intent": "需要经过写栅栏检查的工具名集合：包含全部 writes:true 工具及 plugin_edit/try/install/discard/remove、export、begin_transaction。",
       "source_span": [
-        127,
-        136
+        128,
+        137
       ],
       "source_hash": "sha256:b695ec93942dcd3c5e2215a3caf8af2bdd9218dde9fd730337af160fe9419ba3",
       "source_anchor": "const FENCED_TOOLS: ReadonlySet<string> = new Set<string>(["
@@ -162,8 +162,8 @@
       "reviewed": true,
       "intent": "将写栅栏拒绝原因（unresolved/tx-closed/scope/reserved）映射为带清晰指引文本和错误码（invalid-argument 或 conflict）的提示对象。",
       "source_span": [
-        138,
-        167
+        139,
+        168
       ],
       "tree_path": "fn.fenceMessage",
       "source_hash": "sha256:8b18baa8ea26bd5544e7faa40694f0b1e19943161e1f4f5346f273511d4548bb",
@@ -174,11 +174,11 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        169,
-        174
+        170,
+        177
       ],
       "tree_path": "interface.ToolContext",
-      "source_hash": "sha256:5014df247f4dc8245d109622bc0844b7bf24728b8e3b1c1005ac975d55a0498c",
+      "source_hash": "sha256:000517a38c92cff5342fb59c2c8f55e014f04178aa7233367293ff79b387f54e",
       "source_anchor": "export interface ToolContext {"
     },
     {
@@ -186,8 +186,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        176,
-        180
+        179,
+        183
       ],
       "tree_path": "type.ToolExecutor",
       "source_hash": "sha256:447edf5541c933f6d9fae37f3486676fae5dbbe697fa67ac20ad30c1c196dac3",
@@ -198,8 +198,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        182,
-        205
+        185,
+        208
       ],
       "tree_path": "interface.ExecutorDeps",
       "source_hash": "sha256:eea94f8c935ae37bf146d1a58c812b352ce1f8d2821f294fd5b8277ccc35309d",
@@ -208,13 +208,13 @@
     {
       "item": "createToolExecutor",
       "reviewed": true,
-      "intent": "创建应用内工具执行器：前置校验写栅栏并限制子代理管理仅归父代理，按工具名分发控制平面调用、联网检索与浏览器导出；对超限排版能力查询拒绝半截 JSON，捕获一切异常并始终返回 ToolOutcome。",
+      "intent": "按当前会话 Profile 门控并将 LLM 工具调用路由到 AgentControlPlane（透传 profile 与插件 scope），统一捕获异常为标准错误文本。",
       "source_span": [
-        207,
-        1691
+        210,
+        1761
       ],
       "tree_path": "fn.createToolExecutor",
-      "source_hash": "sha256:a36e1c48a1095c28954ed2c894e0b997e59173c505ae3759742b6e2a9e31ae0b",
+      "source_hash": "sha256:b6b471c930e3ee2bc57ef52654135f1e071e8de5e3bee0393ca5a2be81595a43",
       "source_anchor": "export function createToolExecutor(control: AgentControlPlane, deps: ExecutorDeps = {}): ToolExecutor {"
     },
     {
@@ -222,8 +222,8 @@
       "reviewed": true,
       "intent": "结合 screenshots 偏好与当前模型视觉能力判定图片是否会注入上下文，返回 attached 或 withheld 回执标记。",
       "source_span": [
-        214,
-        220
+        217,
+        223
       ],
       "tree_path": "fn.createToolExecutor::fn.imageField",
       "source_hash": "sha256:2e409442c34435b41d4f53ae2c8eba9a78cd3db29d3d1a0c8d402d9b147a7280",
@@ -234,8 +234,8 @@
       "reviewed": true,
       "intent": "解析显式尺寸参数（最小 2×2 取整），缺省时查询并缓存按工程宽高比计算的默认截图尺寸。",
       "source_span": [
-        221,
-        234
+        224,
+        237
       ],
       "tree_path": "fn.createToolExecutor::fn.snapshotSize",
       "source_hash": "sha256:c0aed362f773da2caaca881b0862abf3643f047c7f462bb93c88ec4ea054faa4",

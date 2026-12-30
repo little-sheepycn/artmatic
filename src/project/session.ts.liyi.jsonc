@@ -23,8 +23,8 @@
         41
       ],
       "tree_path": "type.SessionViewKind",
-      "source_hash": "sha256:070f665239ef75f9d33af0edbf4aea35ae3b54ab4084b89a23f9c610346ab953",
-      "source_anchor": "export type SessionViewKind = 'timeline' | 'typography' | 'grade' | 'particles' | 'layout3d';"
+      "source_hash": "sha256:2ab3aa0bde2e1e75b3a6d09287fe48aa81ec7564bce67364323dacb2a28be276",
+      "source_anchor": "export type SessionViewKind = 'timeline' | 'typography' | 'grade' | 'particles' | 'layout3d' | 'three';"
     },
     {
       "item": "SessionView",
@@ -161,13 +161,13 @@
     {
       "item": "parseView",
       "reviewed": true,
-      "intent": "校验视图类型，非时间轴视图必须带非空 clipId，否则降级退回时间轴视图。",
+      "intent": "校验会话保存的视图类型（含 three），非时间轴视图缺少 clipId 时降级退回 timeline。",
       "source_span": [
         164,
-        173
+        179
       ],
       "tree_path": "fn.parseView",
-      "source_hash": "sha256:0db6e41ce5725322cb5bc716686b78e370832aa9ee942ef90d241914ea647190",
+      "source_hash": "sha256:7f7941b09935dd5e68666217006a177ed49e15769581c5abde5f0ce380b4ec8a",
       "source_anchor": "function parseView(raw: unknown): SessionView {"
     },
     {
@@ -175,8 +175,8 @@
       "reviewed": true,
       "intent": "容错解析原始会话对象：非对象返回 null，各字段独立清洗降级（playT 非负毫秒精度、选中 id 去重、view 与 panels 各自回退）。",
       "source_span": [
-        181,
-        200
+        187,
+        206
       ],
       "tree_path": "fn.parseSession",
       "source_hash": "sha256:da84733698c5ebd1ef4c80d2e2b43a6d3a53a407010c105bd8fbf14d928e77b0",
@@ -187,8 +187,8 @@
       "reviewed": true,
       "intent": "写盘前规范化面板状态：对浮窗键与折叠集排序、过滤坏盒子、对分节顺序保序去重，确保序列化字节稳定。",
       "source_span": [
-        208,
-        224
+        214,
+        230
       ],
       "tree_path": "fn.normalizePanels",
       "source_hash": "sha256:7f62ab24ef10da296278da3c61d0b714fbe4d59d0dc6e7eba37a076e0ba398aa",
@@ -199,8 +199,8 @@
       "reviewed": true,
       "intent": "按固定键序将会话状态序列化为格式化 JSON，保证逻辑内容不变时字节完全一致。",
       "source_span": [
-        227,
-        239
+        233,
+        245
       ],
       "tree_path": "fn.serializeSession",
       "source_hash": "sha256:76210868f2e53409a8d4dbc0f1ec9de5b0573f623ee01a1e1e36bbcb0e43849a",
@@ -211,8 +211,8 @@
       "reviewed": true,
       "intent": "将可空会话对齐到指定工程：播放头钳进 [0, duration]、剔除已删片段选中、绑到已删片段的非时间轴视图退回时间轴。",
       "source_span": [
-        247,
-        266
+        253,
+        272
       ],
       "tree_path": "fn.applySession",
       "source_hash": "sha256:db31b895f9a7ee44370cef26ae12816be2e6c321788645761b07900da9a72754",
@@ -223,8 +223,8 @@
       "reviewed": true,
       "intent": "从工程目录读取并容错解析 session.json，缺失、损坏或异常均静默返回 null。",
       "source_span": [
-        269,
-        277
+        275,
+        283
       ],
       "tree_path": "fn.readSessionFile",
       "source_hash": "sha256:dfbe87f74967e2ebb86e6f0afd3839b7270a92083f3d50456f516051cf6dc70f",
@@ -235,8 +235,8 @@
       "reviewed": true,
       "intent": "序列化会话状态并跳过回读校验原子写盘，失败静默返回 false 绝不阻断主流程。",
       "source_span": [
-        284,
-        291
+        290,
+        297
       ],
       "tree_path": "fn.writeSessionFile",
       "source_hash": "sha256:7c6bdb1a0be6634ce4aae4a2b7bad457800811641e8e296b5a176f2eaca55aa0",

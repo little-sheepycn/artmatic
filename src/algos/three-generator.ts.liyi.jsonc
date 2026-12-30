@@ -6,13 +6,13 @@
     {
       "item": "threeParamDefs",
       "reviewed": true,
-      "intent": "读取 readThreeParams(code) 并一对一映射为注册表 ParamDef[]（不做二次校验，asset 仅接受 image），原样透传 rebuild、visibleWhen 与 random 配置。",
+      "intent": "读取 readThreeParams(code) 并映射为注册表 ParamDef[]（含 text 等类型，asset 仅接受 image），透传 rebuild、visibleWhen 与 random。",
       "source_span": [
         37,
-        110
+        121
       ],
       "tree_path": "fn.threeParamDefs",
-      "source_hash": "sha256:ae186f11b9d8c6ea19bfb4fb4a571e7679c4ad4ee6d583cee1111d474753dd2b",
+      "source_hash": "sha256:b89fee99ac50645fbdc7b2337c6f6c6793f9328b8e1d424348fd28e117a697f3",
       "source_anchor": "export function threeParamDefs(code: string): ParamDef[] {"
     },
     {
@@ -20,8 +20,8 @@
       "reviewed": true,
       "intent": "组装 kind==='three' 内置 GeneratorDef，参数表严格由源码 params() 单一真源派生，禁止额外传入重复参数表。",
       "source_span": [
-        119,
-        131
+        130,
+        142
       ],
       "tree_path": "fn.defineThreeGenerator",
       "source_hash": "sha256:46de0c6b5f7e08c2c7e862912774f7af7b32b3e854c68014aaf53a52fbe73612",

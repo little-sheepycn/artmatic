@@ -8,8 +8,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        17,
-        17
+        18,
+        18
       ],
       "tree_path": "type.ResolveActionResult",
       "source_hash": "sha256:29f66ec4d69c48e9abd14ef51ad54624b79860ce495c41ffd6b665d40ad4b2ed",
@@ -20,8 +20,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        19,
-        21
+        20,
+        22
       ],
       "tree_path": "fn.isPlainObject",
       "source_hash": "sha256:9c9f5c1c07297a88eee7eb03fed7cd166c88694664bcf4b5b0e238dffbbbecfb",
@@ -30,46 +30,58 @@
     {
       "item": "defaultValueOf",
       "reviewed": true,
-      "intent": "提取动作参数默认值并将 checkbox 布尔归一化为 0/1，保持与 ParamDef 一致的数值表示。",
+      "intent": "提取动作/导出器/导入器参数默认值，checkbox 归一化为 0/1，引用型参数缺省为空串。",
       "source_span": [
-        27,
-        34
+        28,
+        42
       ],
       "tree_path": "fn.defaultValueOf",
-      "source_hash": "sha256:2a3e6cd498226a2d30e8d96227bb3569ad2cc3affd866eb01043c0fadb91164f",
+      "source_hash": "sha256:f55c526eb9c37f7cb54afe441f9c3f9af42cdda0d6297bdbd040ab96f29d1cbf",
       "source_anchor": "function defaultValueOf(p: PluginActionParam): PluginActionArgs[string] {"
+    },
+    {
+      "item": "checkRef",
+      "reviewed": true,
+      "intent": "校验引用型参数（asset/clip/track）：required 时拒空串，传入 project 时核验目标存在且符合 kind/sourceType 过滤。",
+      "source_span": [
+        44,
+        74
+      ],
+      "tree_path": "fn.checkRef",
+      "source_hash": "sha256:91ed9641f852a221cf05d518cd43202eb92111a8f9a22fced0e58ede7d24bcf3",
+      "source_anchor": "function checkRef(p: PluginActionParam, value: string, project?: Project | null): string | null {"
     },
     {
       "item": "coerce",
       "reviewed": true,
-      "intent": "按动作参数定义严格校验单条入参：拒绝隐式类型转换与越界数值，仅允许 checkbox 接受布尔或 0/1。",
+      "intent": "按参数定义严格校验单条入参（含 v5 引用型字符串参数）：拒绝隐式类型转换与越界数值，仅允许 checkbox 接受布尔或 0/1。",
       "source_span": [
-        36,
-        67
+        76,
+        113
       ],
       "tree_path": "fn.coerce",
-      "source_hash": "sha256:a3342b462a7a014b70c26ba534ab2398389abd144967f5b36ffcc6a3705fb26b",
+      "source_hash": "sha256:e9edf95513e8ae523c6d761ada1149536dd3706dd8e32d0123cfca8330c63d47",
       "source_anchor": "function coerce(p: PluginActionParam, raw: unknown): { ok: true; value: PluginActionArgs[string] } | { ok: false } {"
     },
     {
       "item": "resolveActionArgs",
       "reviewed": true,
-      "intent": "严格校验并补全插件动作调用参数：拒绝非对象与未知键，缺失参数补默认值，保证输出含全部声明键。",
+      "intent": "严格校验并补全插件动作/导出器/导入器参数：拒绝非对象与未知键，缺失补默认值，传入 project 时校验引用目标存在性与类型。",
       "source_span": [
-        76,
-        96
+        121,
+        151
       ],
       "tree_path": "fn.resolveActionArgs",
-      "source_hash": "sha256:2c85be901aebec291508c5c3f1783959720332ca99a0e6177318e231bf37489d",
-      "source_anchor": "export function resolveActionArgs(def: PluginActionDef, raw: unknown): ResolveActionResult {"
+      "source_hash": "sha256:2d17b52db709a3dfd34cbc1b9530654c2cea80307af8a5d3cbedacb0c74da48f",
+      "source_anchor": "export function resolveActionArgs("
     },
     {
       "item": "ACTION_RESULT_MAX_BYTES",
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        99,
-        99
+        154,
+        154
       ],
       "source_hash": "sha256:e3ac716346cf5a814fafe077c4f7d4aa918c6395203ffa32065baa7bdbac7aa5",
       "source_anchor": "export const ACTION_RESULT_MAX_BYTES = 16 * 1024;"
@@ -79,8 +91,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        101,
-        105
+        156,
+        160
       ],
       "tree_path": "interface.ActionResult",
       "source_hash": "sha256:1b463f9e74bc13c0bfeb3e9b3e2bb7211ac4c288b6eb9fd59d0dd23d258db4c8",
@@ -91,8 +103,8 @@
       "reviewed": true,
       "intent": "序列化校验动作返回值并将体积限制在 maxBytes（默认 16 KB，超限截断并标记 truncated）；对不可 JSON 化值降级为字符串且不抛错，保留 undefined。",
       "source_span": [
-        113,
-        133
+        168,
+        188
       ],
       "tree_path": "fn.formatActionResult",
       "source_hash": "sha256:7342f1e6ea984bebe6a401a035a11f84f0347b0f3cba7ecfaee46cfcc350c566",

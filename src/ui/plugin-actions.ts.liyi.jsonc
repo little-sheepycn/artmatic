@@ -8,8 +8,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        30,
-        33
+        32,
+        35
       ],
       "tree_path": "interface.PickedPlugin",
       "source_hash": "sha256:e1014777c6dd71ffb26343aec63b45e3db38475a541f8b174f5672560c8ab66e",
@@ -20,8 +20,8 @@
       "reviewed": true,
       "intent": "调用平台文件选择器选取插件文件并打包为 PickedPlugin，不立即加载也不写盘，用户取消返回 null。",
       "source_span": [
-        36,
-        40
+        38,
+        42
       ],
       "tree_path": "fn.pickPluginFile",
       "source_hash": "sha256:f3f9680e7575ac26983e4595feb5ed84d2931c844af37cd1498e28ac0dfa8947",
@@ -30,46 +30,58 @@
     {
       "item": "confirmImport",
       "reviewed": true,
-      "intent": "先校验并内存加载插件（失败不写盘，仅闪现首条校验错误）；有工程目录时再落盘为 plugins/<id>.js 并登记持久化文件名，写盘失败保留内存可用态且不使工程变脏。",
+      "intent": "先校验插件清单（失败不写盘，仅闪现首条校验错误）；支持 project/global 作用域并在清单校验通过后、插件进入池与可见列表前完成落盘，写盘失败保留内存可用态且不使工程变脏。",
       "source_span": [
-        55,
-        85
+        57,
+        134
       ],
       "tree_path": "fn.confirmImport",
-      "source_hash": "sha256:f3c7da23ba197a01b99d4c14c5268d471d54eb67689275c94f1efe2caa0209f3",
-      "source_anchor": "export async function confirmImport(pick: PickedPlugin): Promise<void> {"
+      "source_hash": "sha256:c8e7146af75ddf5019b939a063b64e0d2de51bc75fdd39007a62e6b4f05485ba",
+      "source_anchor": "export async function confirmImport("
+    },
+    {
+      "item": "syncPluginFromGlobal",
+      "reviewed": true,
+      "intent": "将全局插件显式同步（拷贝并重载）到当前工程并闪现成功或失败提示。",
+      "source_span": [
+        137,
+        151
+      ],
+      "tree_path": "fn.syncPluginFromGlobal",
+      "source_hash": "sha256:24bf407765026957296cc7260659de63373e4b313dd1496f9ac7c8b9bfcd777a",
+      "source_anchor": "export async function syncPluginFromGlobal(pluginId: string): Promise<void> {"
     },
     {
       "item": "removePlugin",
       "reviewed": true,
-      "intent": "从运行期宿主注册表与当前工程目录移除指定插件并闪现成功提示。",
+      "intent": "按指定或生效作用域（project/global）从运行期宿主注册表与对应目录移除插件并闪现成功提示。",
       "source_span": [
-        88,
-        93
+        154,
+        165
       ],
       "tree_path": "fn.removePlugin",
-      "source_hash": "sha256:917c9311d5fac8a5a1810d158a83bc4a620d0d6e633d0cd16e895d26e1da9774",
-      "source_anchor": "export async function removePlugin(pluginId: string): Promise<void> {"
+      "source_hash": "sha256:c4daa258fbaed825a306ea081252148a542d5c6378f752f1a05e3d806af79096",
+      "source_anchor": "export async function removePlugin(pluginId: string, scope?: PluginScope): Promise<void> {"
     },
     {
       "item": "setPluginEnabled",
       "reviewed": true,
-      "intent": "启用或停用指定插件（停用通过宿主改文件扩展名），异常时闪现失败提示且不误报成功。",
+      "intent": "按指定或生效作用域（project/global）启用或停用插件（停用通过宿主改文件扩展名），异常时闪现失败提示且不误报成功。",
       "source_span": [
-        96,
-        115
+        168,
+        194
       ],
       "tree_path": "fn.setPluginEnabled",
-      "source_hash": "sha256:11e4aa12b71447ec29341dcff14799c2f88faa677f9ccbe97f84534ae5ab7481",
-      "source_anchor": "export async function setPluginEnabled(pluginId: string, enabled: boolean): Promise<void> {"
+      "source_hash": "sha256:fdb26525767c282acc8e60ea1db0b00d6cb3a90267ef4c089135c6b722c5a7de",
+      "source_anchor": "export async function setPluginEnabled(pluginId: string, enabled: boolean, scope?: PluginScope): Promise<void> {"
     },
     {
       "item": "beginImport",
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        118,
-        120
+        197,
+        199
       ],
       "tree_path": "fn.beginImport",
       "source_hash": "sha256:2418c7bc246f4366bc3f796ac4123787ad7b603f3bba39a0320948349b9fdf51",
@@ -80,8 +92,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        122,
-        124
+        201,
+        203
       ],
       "tree_path": "fn.errText",
       "source_hash": "sha256:87ebaf98de6a85d421e52de0e307f2ea1739527ed078b115381f51aac1c68202",

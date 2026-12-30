@@ -108,7 +108,7 @@
         154
       ],
       "tree_path": "interface.UiContextSnapshot",
-      "source_hash": "sha256:f24a043b849ec6e1f0fdb77fc1760eb48696cf2cc402b43638e3d8ff37a3ba95",
+      "source_hash": "sha256:d6f165a0d4a005eac1d8670258f636d171df0ef39bfe3eb4a24afd674ddc52f0",
       "source_anchor": "export interface UiContextSnapshot {"
     },
     {
@@ -126,13 +126,13 @@
     {
       "item": "renderUiContext",
       "reviewed": true,
-      "intent": "将当前页面视图、播放头（秒/帧号/小节拍）、排版活动片段与选区渲染为 user 消息尾部上下文块，避免修改系统提示破坏前缀缓存。",
+      "intent": "将当前页面视图（含 three 专页）、播放头、活动片段与选区渲染为 user 消息尾部上下文块，保持系统前缀常量。",
       "source_span": [
         168,
-        195
+        197
       ],
       "tree_path": "fn.renderUiContext",
-      "source_hash": "sha256:78053f0ae3eef32bda79ba7eb5b52ecdde34e58954ce7e6bf144f29554e42e9e",
+      "source_hash": "sha256:a402be96e682966a0b8db0c190aa5e8ba232041bc495daf06e73b71eb566e867",
       "source_anchor": "export function renderUiContext(snap: UiContextSnapshot): string {"
     },
     {
@@ -140,8 +140,8 @@
       "reviewed": true,
       "intent": "为模型运行期间用户发出的插话加上前缀指令头，提示模型将其作为新要求并入当前任务。",
       "source_span": [
-        206,
-        208
+        208,
+        210
       ],
       "tree_path": "fn.interjectionText",
       "source_hash": "sha256:ab44d36aa3f84cd1a298f15785a568823f9648a22bdb0f1956c28a91ad0e27b4",

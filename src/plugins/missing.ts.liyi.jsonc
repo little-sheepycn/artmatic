@@ -16,15 +16,39 @@
       "source_anchor": "export interface MissingPluginRef {"
     },
     {
+      "item": "visitPluginRefs",
+      "reviewed": true,
+      "intent": "遍历工程内全部画面插件引用（算法生成器、three 引用及特效链），作为缺失扫描与自动拷贝的共同真源。",
+      "source_span": [
+        33,
+        62
+      ],
+      "tree_path": "fn.visitPluginRefs",
+      "source_hash": "sha256:1fa32ffaad3afcc8bcf8718db0a86fc3dd1bcce68a090ee1455d46fae39009bb",
+      "source_anchor": "function visitPluginRefs(project: Project, visit: (pluginId: string, defId: string) => void): void {"
+    },
+    {
+      "item": "referencedPluginIds",
+      "reviewed": true,
+      "intent": "收集工程引用的全部画面侧插件 id 集合，供手动保存自动拷贝全局插件与打包提示复用。",
+      "source_span": [
+        65,
+        71
+      ],
+      "tree_path": "fn.referencedPluginIds",
+      "source_hash": "sha256:3aaf820673473883804fac7d6dd2d644451f9682659783c11bc4e19baa15e5da",
+      "source_anchor": "export function referencedPluginIds(project: Project): Set<string> {"
+    },
+    {
       "item": "findMissingPlugins",
       "reviewed": true,
       "intent": "纯函数扫描工程中算法生成器、three 插件引用及特效链的插件 id，保留原引用不篡改，返回未在 loaded 集合中的插件并按引用次数降序、id 升序排列。",
       "source_span": [
-        41,
-        92
+        82,
+        104
       ],
       "tree_path": "fn.findMissingPlugins",
-      "source_hash": "sha256:af5800c531ac0d3530a5a38d2c8f26dc6fe18cf2f2eb97996f1fef56a5950252",
+      "source_hash": "sha256:0cd58ad67ca6a0d7a186dbc3c920e28b95c821bb7c8b031951eb666060ad0561",
       "source_anchor": "export function findMissingPlugins(project: Project, loaded: ReadonlySet<string>): MissingPluginRef[] {"
     }
   ]

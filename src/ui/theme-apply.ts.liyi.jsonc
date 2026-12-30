@@ -16,15 +16,27 @@
       "source_anchor": "export function applyTokens(vars: Record<string, string>, el: HTMLElement | SVGElement): void {"
     },
     {
+      "item": "onThemeInstalled",
+      "reviewed": true,
+      "intent": "订阅主题安装/切换事件（供插件 api.on('theme') 使用）并返回幂等退订函数。",
+      "source_span": [
+        34,
+        39
+      ],
+      "tree_path": "fn.onThemeInstalled",
+      "source_hash": "sha256:d964b8a1d356dd598a3f7810d7598e13d1c417c24bc9664f3a5e8896bc9e87c5",
+      "source_anchor": "export function onThemeInstalled(fn: (spec: ThemeSpec) => void): () => void {"
+    },
+    {
       "item": "installTheme",
       "reviewed": true,
-      "intent": "将 ThemeSpec 解析后的全部 CSS 变量写入目标根元素，同步设置原生 colorScheme（按 themeFamily 映射 light/dark）与 data-theme 属性，并确保纸面作用域样式已注入。",
+      "intent": "将 ThemeSpec 解析后的全部 CSS 变量写入目标根元素，同步设置原生 colorScheme 与 data-theme 属性，确保纸面作用域样式已注入，并容错通知主题订阅者。",
       "source_span": [
-        31,
-        37
+        41,
+        54
       ],
       "tree_path": "fn.installTheme",
-      "source_hash": "sha256:1ea9fa0f9c59ba839497ecb680be93bdb74af7766ad3b61617ba08d11918e3a6",
+      "source_hash": "sha256:3879a3a19529aba4c0a8fb8c9fe9048f391710e12f9fd71e3effd0780a253b90",
       "source_anchor": "export function installTheme(spec: ThemeSpec, el?: HTMLElement): void {"
     },
     {
@@ -32,8 +44,8 @@
       "reviewed": true,
       "intent": "幂等向 document.head 注入由 tokens.paperScopeRule() 生成的 [data-paper] CSS 规则块，使浮层容器在灰模式下反相到纸面色阶。",
       "source_span": [
-        51,
-        58
+        68,
+        75
       ],
       "tree_path": "fn.installPaperScope",
       "source_hash": "sha256:23e1f07f413170c4d357a26932ce9b9f27db49ebdc8e3835e4bd00e54193fe57",
@@ -44,8 +56,8 @@
       "reviewed": true,
       "intent": "按缩放系数写入 --ui-scale 及字号、间距、图标、控件/栏高/Ribbon 等关联尺寸变量（保留精确小数 0.1px），刻意不缩放轨道行高与标尺高度以与 Canvas2D 对齐。",
       "source_span": [
-        87,
-        95
+        104,
+        112
       ],
       "tree_path": "fn.applyFontScale",
       "source_hash": "sha256:736cb21db9c14550943e789c94036c112eb9555cfb68309339a0b6d777c7a647",
@@ -56,8 +68,8 @@
       "reviewed": true,
       "intent": "将 resolveMotionTokens 生成的微动效时长 CSS 变量写入目标根元素（关闭时保留为 0ms）。",
       "source_span": [
-        104,
-        107
+        121,
+        124
       ],
       "tree_path": "fn.applyMotion",
       "source_hash": "sha256:25b63c48892a8070feebec0c857f7b6ff79c3742ddb46589932d00c09ff80a2e",

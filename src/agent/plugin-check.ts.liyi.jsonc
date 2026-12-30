@@ -33,10 +33,10 @@
       "intent": "=self-doc",
       "source_span": [
         39,
-        46
+        52
       ],
       "tree_path": "interface.PluginCheckResult",
-      "source_hash": "sha256:631f59e36fa21892195c7535de5c60df9733519e069266c862ab1b5363c05460",
+      "source_hash": "sha256:8e5bdf198ca38e0647dd09c0f1d6f7c62df5af83a2da272fd5bbe202a49b978a",
       "source_anchor": "export interface PluginCheckResult {"
     },
     {
@@ -44,8 +44,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        48,
-        51
+        61,
+        64
       ],
       "tree_path": "interface.AstNode",
       "source_hash": "sha256:aaaabfc0b1afffd82f45f2548eec549c27f2f04d0fbf2509970865ffd36dea14",
@@ -56,8 +56,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        53,
-        57
+        66,
+        70
       ],
       "tree_path": "fn.asNode",
       "source_hash": "sha256:0872e33ae1280eea5b11505b792baaf4da428e720ee90d0cb2122cbb9a5df450",
@@ -68,8 +68,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        59,
-        61
+        72,
+        74
       ],
       "tree_path": "fn.asArray",
       "source_hash": "sha256:7e3aaf0d59f947e1d73d56a394e65232ca67f8b7ea616fa8cbbccbdf3eecb60e",
@@ -80,8 +80,8 @@
       "reviewed": true,
       "intent": "递归遍历 AST 节点并跳过位置元字段，对每个节点调用访问回调。",
       "source_span": [
-        64,
-        76
+        77,
+        89
       ],
       "tree_path": "fn.walk",
       "source_hash": "sha256:c14ed5a34cc89c454bff65521375f4f050075c1c9c8248d310ac2c857e2daf89",
@@ -92,8 +92,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        78,
-        82
+        91,
+        95
       ],
       "tree_path": "fn.lineOf",
       "source_hash": "sha256:c4cd2f9a712cd24aa4900e7bc98aaf0af0fd5dd2e2ac603dd648020e72236b0e",
@@ -104,8 +104,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        84,
-        88
+        97,
+        101
       ],
       "tree_path": "fn.columnOf",
       "source_hash": "sha256:0c799f3fb302b1952adc3abe2c709ecbfae1218383b40591de37d643e5b7da81",
@@ -116,8 +116,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        90,
-        92
+        103,
+        105
       ],
       "tree_path": "fn.errorText",
       "source_hash": "sha256:fb5080bc789bb6fda76a8a26527ff5d8186f9a1fab6cf386592ea4c1dacbed3f",
@@ -128,8 +128,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        95,
-        97
+        108,
+        110
       ],
       "tree_path": "fn.stripPosition",
       "source_hash": "sha256:bc161930e4e141094f716fa8e5263f0765fc8627c934ead3e442e5e2a88fb982",
@@ -138,13 +138,13 @@
     {
       "item": "checkPluginSource",
       "reviewed": true,
-      "intent": "按需动态加载 acorn 对插件 ESM 做纯静态 AST 检查（不执行、不抛异常）：查语法、禁模块导入与重导出、要求导出 plugin/default 且字面量 format === 'artmatic-plugin'。",
+      "intent": "按需加载 acorn 对插件 ESM 做纯静态 AST 检查（不执行、不抛错）：查语法、禁导入/重导出、校验 format 字面量并提取顶层清单块名。",
       "source_span": [
-        107,
-        262
+        120,
+        340
       ],
       "tree_path": "fn.checkPluginSource",
-      "source_hash": "sha256:863796fa9e373d1b2966cf3377f64d6349f4e6f6ec7fa9df55af9fb59a194d9f",
+      "source_hash": "sha256:293c1e0dfeca9250933de92c66edaf86f06f67db62369bf2bbfcf84dd843a0bd",
       "source_anchor": "export async function checkPluginSource(source: string): Promise<PluginCheckResult> {"
     }
   ]

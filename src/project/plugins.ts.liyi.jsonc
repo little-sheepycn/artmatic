@@ -75,27 +75,51 @@
       "source_anchor": "export function isDisabledPluginFileName(name: string): boolean {"
     },
     {
+      "item": "readPluginFilesFromDir",
+      "reviewed": true,
+      "intent": "直接从插件目录句柄扫描 .js.disabled 名单并读取 .js 字节（供工程与全局目录共用）：单文件异常仅记 failed 不阻断其余。",
+      "source_span": [
+        73,
+        102
+      ],
+      "tree_path": "fn.readPluginFilesFromDir",
+      "source_hash": "sha256:1060bf6c90ec7f51ced7bb68176fbd7391c5652c0380aa287a2495669f091b1b",
+      "source_anchor": "export async function readPluginFilesFromDir(pdir: FsDirHandle | null): Promise<ReadPluginsResult> {"
+    },
+    {
       "item": "readPluginFiles",
       "reviewed": true,
-      "intent": "扫描 plugins/ 收集 .js.disabled 名单并读取 .js 字节：目录缺失视为空集，单文件读取异常仅记 failed 不阻断其余插件，结果按字典序稳定排序。",
+      "intent": "扫描工程 plugins/ 收集 .js.disabled 名单并读取 .js 字节，目录缺失返回空集，单文件异常不阻断其余。",
       "source_span": [
-        74,
-        106
+        111,
+        113
       ],
       "tree_path": "fn.readPluginFiles",
-      "source_hash": "sha256:a07892becdf08893783e52b238530ac864906a78497fec1b5c63c3fcd360bfdb",
+      "source_hash": "sha256:af34965e537c72510d4974e1e82e026dfbc228d9f06157208fc180ee3de7306b",
       "source_anchor": "export async function readPluginFiles(dir: FsDirHandle): Promise<ReadPluginsResult> {"
+    },
+    {
+      "item": "writePluginFileInDir",
+      "reviewed": true,
+      "intent": "直接在插件目录句柄内以回读校验原子写入插件字节。",
+      "source_span": [
+        116,
+        122
+      ],
+      "tree_path": "fn.writePluginFileInDir",
+      "source_hash": "sha256:be59629f8498769e98740e9386d8e1933f909471f6436daf5e80a7d65474f91c",
+      "source_anchor": "export async function writePluginFileInDir("
     },
     {
       "item": "writePluginFileByName",
       "reviewed": true,
       "intent": "确保 plugins/ 存在后以回读校验原子写入插件字节，防止半截 JS 落盘。",
       "source_span": [
-        114,
-        121
+        130,
+        137
       ],
       "tree_path": "fn.writePluginFileByName",
-      "source_hash": "sha256:04ae18ab7ac869a8c10145230579c69db05b59cdfe1fc4797135f5a5e65bab26",
+      "source_hash": "sha256:720a479d4b1ff8ad3b96b0f1cd6975e40b3f77ea298ac4c24d9c1e8a04650d00",
       "source_anchor": "export async function writePluginFileByName("
     },
     {
@@ -103,8 +127,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        124,
-        126
+        140,
+        142
       ],
       "tree_path": "fn.writePluginFile",
       "source_hash": "sha256:a510121357978d21d563bf4b404e3e70b0445a48f503e8b65caff1db0d1f8780",
@@ -115,11 +139,11 @@
       "reviewed": true,
       "intent": "从 plugins/ 读取指定插件字节（含已停用文件），目录或文件缺失返回 null，其它异常上抛。",
       "source_span": [
-        135,
-        145
+        163,
+        165
       ],
       "tree_path": "fn.readPluginFileByName",
-      "source_hash": "sha256:66b70c80eba41608e872173834b0ae8f1ae3ad8693e418625b663b2f84073cca",
+      "source_hash": "sha256:7aa78235cf7beb3c32e4c01f8387d744f42855c051f258011e6b92fa3cda51aa",
       "source_anchor": "export async function readPluginFileByName(dir: FsDirHandle, fileName: string): Promise<Uint8Array | null> {"
     },
     {
@@ -127,11 +151,11 @@
       "reviewed": true,
       "intent": "幂等删除 plugins/ 中指定文件，目录或文件不存在视作成功，其它异常上抛。",
       "source_span": [
-        148,
-        157
+        178,
+        180
       ],
       "tree_path": "fn.removePluginFileByName",
-      "source_hash": "sha256:1cc31c9a6f7def2116bcc5588c5c8377bffad1a8279348230c34cdf499639b99",
+      "source_hash": "sha256:86bf5a41cd143a770ff96d9baf6365674f3f0f351444aef03cfa6dde18818ead",
       "source_anchor": "export async function removePluginFileByName(dir: FsDirHandle, fileName: string): Promise<void> {"
     },
     {
@@ -139,8 +163,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        160,
-        162
+        183,
+        185
       ],
       "tree_path": "fn.removePluginFile",
       "source_hash": "sha256:aaeb0c4bbff36f64f9b7f8a04e28fdec842f2d965c6fa18d0ff7871661932c6e",
@@ -149,13 +173,13 @@
     {
       "item": "renamePluginFile",
       "reviewed": true,
-      "intent": "安全重命名插件文件：先原子写新文件（带校验）再删旧文件，保证中途失败不丢目标代码（最坏仅遗留无害旧文件）。",
+      "intent": "安全重命名 plugins/ 中插件文件：先原子写新文件再删旧文件，避免中途失败丢文件。",
       "source_span": [
-        171,
-        178
+        203,
+        205
       ],
       "tree_path": "fn.renamePluginFile",
-      "source_hash": "sha256:75d05394f33594b58593a934da3a5a0e7084e62ba2ed41185406123e1f2b40b5",
+      "source_hash": "sha256:18c5973e8e36ae83850fbe0919fc6167e944f30aaa19ffc0b888c4b00ca6cd35",
       "source_anchor": "export async function renamePluginFile(dir: FsDirHandle, from: string, to: string): Promise<void> {"
     },
     {
@@ -163,8 +187,8 @@
       "reviewed": true,
       "intent": "剥离路径及 .js.disabled/.js 等扩展名后清洗为安全插件 ID，供缺清单时回退推断。",
       "source_span": [
-        185,
-        193
+        212,
+        220
       ],
       "tree_path": "fn.pluginIdFromFileName",
       "source_hash": "sha256:b8b8202b594cb235a375dde705228f77daa05c9e4358220932555f39caa879d9",
@@ -175,8 +199,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        195,
-        197
+        222,
+        224
       ],
       "tree_path": "fn.isMissing",
       "source_hash": "sha256:0dfe435a70ba8ef762b1691d8950585b89804b787a78a1a0d88972fc8d839c69",
@@ -187,12 +211,48 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        199,
-        201
+        226,
+        228
       ],
       "tree_path": "fn.errText",
       "source_hash": "sha256:87ebaf98de6a85d421e52de0e307f2ea1739527ed078b115381f51aac1c68202",
       "source_anchor": "function errText(e: unknown): string {"
+    },
+    {
+      "item": "readPluginFileInDir",
+      "reviewed": true,
+      "intent": "直接从插件目录句柄读取指定文件字节，目录或文件缺失返回 null，其它异常上抛。",
+      "source_span": [
+        145,
+        154
+      ],
+      "tree_path": "fn.readPluginFileInDir",
+      "source_hash": "sha256:ed567a192ab6e032ed34b961072b169fa3625ce8236ca319dca485a1e7d1965c",
+      "source_anchor": "export async function readPluginFileInDir(pdir: FsDirHandle | null, fileName: string): Promise<Uint8Array | null> {"
+    },
+    {
+      "item": "removePluginFileInDir",
+      "reviewed": true,
+      "intent": "直接从插件目录句柄幂等删除指定文件，目录或文件不存在视作成功，其它异常上抛。",
+      "source_span": [
+        168,
+        175
+      ],
+      "tree_path": "fn.removePluginFileInDir",
+      "source_hash": "sha256:748ac38262c7a936487943104e3bbfdbdc4c6dd243ffc7335c20eb4c34f12eb6",
+      "source_anchor": "export async function removePluginFileInDir(pdir: FsDirHandle | null, fileName: string): Promise<void> {"
+    },
+    {
+      "item": "renamePluginFileInDir",
+      "reviewed": true,
+      "intent": "直接从插件目录句柄安全重命名文件：先原子写新文件再删旧文件。",
+      "source_span": [
+        188,
+        194
+      ],
+      "tree_path": "fn.renamePluginFileInDir",
+      "source_hash": "sha256:35625252c38b0a087db76ff88bda5d3a0e47f1e433a66d664823d8d7d7d7f324",
+      "source_anchor": "export async function renamePluginFileInDir(pdir: FsDirHandle | null, from: string, to: string): Promise<void> {"
     }
   ]
 }

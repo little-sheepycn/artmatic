@@ -1,0 +1,30 @@
+// liyi v0.1 spec file
+{
+  "version": "0.1",
+  "source": "src/project/global-plugins.ts",
+  "specs": [
+    {
+      "item": "GLOBAL_PLUGINS_OPFS_DIR",
+      "reviewed": true,
+      "intent": "=trivial",
+      "source_span": [
+        14,
+        14
+      ],
+      "source_hash": "sha256:eb9720ca098393f6e61e82c7555368732e80fbde3fee8615bdb6b6f55350dac7",
+      "source_anchor": "export const GLOBAL_PLUGINS_OPFS_DIR = 'global-plugins';"
+    },
+    {
+      "item": "openGlobalPluginsDir",
+      "reviewed": true,
+      "intent": "打开或创建应用级全局插件目录句柄：桌面壳优先走受限 userData/plugins IPC，其余或异常回落到 OPFS global-plugins/，均不可用返回 null。",
+      "source_span": [
+        20,
+        37
+      ],
+      "tree_path": "fn.openGlobalPluginsDir",
+      "source_hash": "sha256:68280e13766faf784ffd87dd83c6b61de3e50b9ad1afadf457c02872716df2e8",
+      "source_anchor": "export async function openGlobalPluginsDir(): Promise<FsDirHandle | null> {"
+    }
+  ]
+}

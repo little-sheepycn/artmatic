@@ -57,8 +57,8 @@
         83
       ],
       "tree_path": "type.ThreeParamType",
-      "source_hash": "sha256:22cb0bdc5b1a65ff7957bfd454b811f6ea0071828a1cea67999679919e9c2605",
-      "source_anchor": "export type ThreeParamType = 'range' | 'select' | 'checkbox' | 'color' | 'asset';"
+      "source_hash": "sha256:1bdec80cf35557fa2b958f52e27c1cc80044b4d70fc399b6a24d0b7e13c380e5",
+      "source_anchor": "export type ThreeParamType = 'range' | 'select' | 'checkbox' | 'color' | 'asset' | 'text';"
     },
     {
       "item": "ThreeParamOption",
@@ -75,13 +75,13 @@
     {
       "item": "ThreeParamDef",
       "reviewed": true,
-      "intent": "由 three 代码 params() 归一化出的参数定义（对齐 ParamDef 形状），标记 rebuild 为 true 时变更须整份重建场景。",
+      "intent": "由 three 代码 params() 归一化出的参数定义（含 text 类型），标记 rebuild 为 true 时变更须重建场景。",
       "source_span": [
         94,
-        132
+        136
       ],
       "tree_path": "interface.ThreeParamDef",
-      "source_hash": "sha256:653d25a0673f3f597defacc324bd493b85ed29f90bcf1f2ef3bcd783dcaf98e0",
+      "source_hash": "sha256:182824ad0daf100dc4e6b127e1a29715a17a57ecb3e49f512e9a4c4dcc6be38b",
       "source_anchor": "export interface ThreeParamDef {"
     },
     {
@@ -89,8 +89,8 @@
       "reviewed": true,
       "intent": "容错解析 params() 条目中的随机采样规则并规范化区间顺序与范围，非法结构静默返回 undefined。",
       "source_span": [
-        139,
-        172
+        167,
+        200
       ],
       "tree_path": "fn.readRandomSpec",
       "source_hash": "sha256:485806451769c49c54179b0c64e05d218c13f26fceb047a5ce302864766b5137",
@@ -101,8 +101,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        176,
-        179
+        204,
+        207
       ],
       "tree_path": "fn.num",
       "source_hash": "sha256:87068ce9d7de4ba310ad2a8d4831e2541172264e7cc7d10be5ee392d14cbcc7d",
@@ -113,8 +113,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        181,
-        183
+        209,
+        211
       ],
       "tree_path": "fn.clamp",
       "source_hash": "sha256:6813e0eff125b1f46834a9c7f9a4992ef6348a5aecdd3098143869b08dd76a1b",
@@ -125,8 +125,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        185,
-        188
+        213,
+        216
       ],
       "tree_path": "fn.shortText",
       "source_hash": "sha256:eb4e51538eec592c355fa3bb832c79f9656b7ed4e1960740afea2fc50a16d1d5",
@@ -135,25 +135,25 @@
     {
       "item": "normalizeThreeParams",
       "reviewed": true,
-      "intent": "将 params() 返回的原始数组容错归一化为 key 去重、值已规范的 ThreeParamDef[]；单条非法仅丢弃该项，永不抛错。",
+      "intent": "将 params() 返回的原始数组容错归一化为 key 去重、值已规范的 ThreeParamDef[]（含 text 类型）；单条非法仅丢弃，永不抛错。",
       "source_span": [
-        196,
-        280
+        224,
+        319
       ],
       "tree_path": "fn.normalizeThreeParams",
-      "source_hash": "sha256:48f2c9f95632a2bf9dd42e398463bfd30d5bc1b02a49142c4dd9aa9372778bcf",
+      "source_hash": "sha256:3b62ae900e6f11ce73d608b1377a373e66ceee0cc37fe6b36e00a4b16e2b965d",
       "source_anchor": "export function normalizeThreeParams(raw: unknown): ThreeParamDef[] {"
     },
     {
       "item": "coerceThreeValue",
       "reviewed": true,
-      "intent": "按 ThreeParamDef 校验并夹取单参数值（range 钳位、checkbox 归一 0/1、select/color 失效回退默认、asset 截断至 128 字符），供写入与求值共用。",
+      "intent": "按 ThreeParamDef 校验并夹取单参数值（range 钳位、checkbox 归一、select/color 失效回退、asset/text 截断），供写入与求值共用。",
       "source_span": [
-        283,
-        303
+        322,
+        344
       ],
       "tree_path": "fn.coerceThreeValue",
-      "source_hash": "sha256:93d27958d8264fef8350f2eff620dd8400039484e4714716ee5cd94e7e2af56d",
+      "source_hash": "sha256:b2bf75eb8f678a87dce5734f0bb905a18b6cec3b6db985c14725f1c580d34684",
       "source_anchor": "export function coerceThreeValue(def: ThreeParamDef, value: unknown): number | string {"
     },
     {
@@ -161,8 +161,8 @@
       "reviewed": true,
       "intent": "按定义表合并并夹取静态参数，剔除已从源码移除的幽灵键。",
       "source_span": [
-        309,
-        316
+        350,
+        357
       ],
       "tree_path": "fn.mergeThreeParams",
       "source_hash": "sha256:a70031a35cf67ad49792d351d7a969662291afdbd0407abf4a90d5f09bfc1af1",
@@ -173,8 +173,8 @@
       "reviewed": true,
       "intent": "逐帧求值并夹取参数表：仅非 rebuild 的 range 参数走注入求值器后再夹取，保证与生成器的求值口径逐位一致。",
       "source_span": [
-        331,
-        343
+        372,
+        384
       ],
       "tree_path": "fn.resolveThreeParams",
       "source_hash": "sha256:662c705ad18acbcdac81dd1b4c8997525398647282e503cc50dc8080f89e1a00",
@@ -185,8 +185,8 @@
       "reviewed": true,
       "intent": "仅拼接 rebuild 为 true 参数的归一化值签名，供帧循环 O(n) 判断是否须重建场景。",
       "source_span": [
-        349,
-        359
+        390,
+        400
       ],
       "tree_path": "fn.threeRebuildSignature",
       "source_hash": "sha256:6b84e2fd8004eff6c3be215318801f6642a1fcfed7b805b357c3dd7d4607c33c",
@@ -197,11 +197,11 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        361,
-        367
+        486,
+        494
       ],
       "tree_path": "interface.ThreeCompileOk",
-      "source_hash": "sha256:e308c0e0e676aca987c1f156d3a43bab32eed56a579eae6c3a4fa269c690f867",
+      "source_hash": "sha256:7207a42c763066ed815de5a7e9febfbf1c164326db856793e4721ebd3571e9d0",
       "source_anchor": "export interface ThreeCompileOk {"
     },
     {
@@ -209,8 +209,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        369,
-        372
+        496,
+        499
       ],
       "tree_path": "interface.ThreeCompileErr",
       "source_hash": "sha256:62c53adce4a64edd07927c2eb0d64f81ba93a33fbd49e9b0c124f4a213a5ea12",
@@ -221,8 +221,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        374,
-        374
+        501,
+        501
       ],
       "tree_path": "type.ThreeCompile",
       "source_hash": "sha256:50e0174f7bb2e426ed18aedf0a4cdd06312dbd5fe28e4c7a60e8be79f6b22014",
@@ -233,8 +233,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        376,
-        379
+        503,
+        506
       ],
       "tree_path": "fn.messageOf",
       "source_hash": "sha256:4e9b2d5b4259f7afed821c34d13cf3d976347794e7b747f699297ecc56759176",
@@ -243,36 +243,36 @@
     {
       "item": "compileThreeCode",
       "reviewed": true,
-      "intent": "校验源码非空且不超 THREE_CODE_MAX_CHARS 后以严格模式构造可执行体，仅提取 create 与 params 引用而不立即执行，语法错返回错误对象。",
+      "intent": "校验源码非空且不超长度上限后以严格模式构造可执行体，仅提取 create、params 与可选 controls 引用而不立即执行。",
       "source_span": [
-        387,
-        426
+        514,
+        568
       ],
       "tree_path": "fn.compileThreeCode",
-      "source_hash": "sha256:12a747ddc101c787d464c5e27af7ee101af3fd13644c665d41385d5ca1142cbc",
+      "source_hash": "sha256:768f03d911a2054e2c0b628f4a7f4072907f9c2623eecf0607f12de9b1b8471e",
       "source_anchor": "export function compileThreeCode(code: string): ThreeCompile {"
     },
     {
       "item": "readThreeParams",
       "reviewed": true,
-      "intent": "带上限 32 条 Map 缓存解析 params() 并返回稳定数组引用；编译或执行抛错时静默返回空数组。",
+      "intent": "经有界缓存解析 three 代码的 params() 并返回稳定数组引用；编译或执行抛错时返回空数组。",
       "source_span": [
-        439,
-        458
+        611,
+        613
       ],
       "tree_path": "fn.readThreeParams",
-      "source_hash": "sha256:e1bfe4ecc0daed56ac9e92c4f977b85d5cf0b7e901624aafc63104f41ef6123e",
+      "source_hash": "sha256:900c973768e74cc121d290f17fe040f3b86cf200118b7415a6043e9f17f5a0ca",
       "source_anchor": "export function readThreeParams(code: string): ThreeParamDef[] {"
     },
     {
       "item": "THREE_CODE_CONTRACT",
       "reviewed": true,
-      "intent": "供能力清单与控制平面工具描述共用的 three.js 片段编写规范与约束文本。",
+      "intent": "供能力清单与控制平面工具描述共用的 three.js 片段编写规范与 controls 约定文本。",
       "source_span": [
-        466,
-        497
+        641,
+        672
       ],
-      "source_hash": "sha256:61d353126d4bd99b81859af10f1ee29ac4815d93a70c090a25a26bb3bc58e1fe",
+      "source_hash": "sha256:9e272b947f2be5a6c7dbb7faf0cc8650b5e0e2013f3175c5943d1d2e8890725b",
       "source_anchor": "export const THREE_CODE_CONTRACT = `A three.js clip is a JavaScript function body that defines create(THREE, ctx) and returns { scene, camera, update?, render?, resize?, dispose? }. It MAY also define params()."
     }
   ]

@@ -48,8 +48,8 @@
         63
       ],
       "tree_path": "type.HintView",
-      "source_hash": "sha256:f22d9ab9930561f78ef1cbd55b20cf5150d485bc8416d093fd64947e8a6ca98b",
-      "source_anchor": "export type HintView = 'timeline' | 'typography' | 'grade' | 'particles' | 'layout3d';"
+      "source_hash": "sha256:537e50c60fcd099dfeb92105a23d20414361803902dae8262c1c0d874d373769",
+      "source_anchor": "export type HintView = 'timeline' | 'typography' | 'grade' | 'particles' | 'layout3d' | 'three';"
     },
     {
       "item": "HintContext",
@@ -125,13 +125,13 @@
     {
       "item": "editorAction",
       "reviewed": true,
-      "intent": "根据 ClipEditorKind 返回双击片段将进入的专用编辑页提示项，无专用页时返回通用编辑快捷键项。",
+      "intent": "根据 ClipEditorKind（含 three）返回双击片段将进入的专用编辑页提示项，无专页时返回通用编辑提示。",
       "source_span": [
         158,
-        166
+        167
       ],
       "tree_path": "fn.editorAction",
-      "source_hash": "sha256:ce7f0faf3122db46e45a3e897c5bff7bea5d77bfcb85c1bf6757b0e1e9a9a172",
+      "source_hash": "sha256:3fd81f35cefef9302a5c07d8048e880f22c085ed84f63cb1013d1cff5f2b0134",
       "source_anchor": "function editorAction(editor: ClipEditorKind | null): HintAction {"
     },
     {
@@ -139,8 +139,8 @@
       "reviewed": true,
       "intent": "按当前视图隔离悬停目标（kf/kfRuler 仅限 typography，时间轴目标仅限 timeline），未选中片段仅提示鼠标直达操作，已选中片段有专用编辑页时以双击入口替代移动提示。",
       "source_span": [
-        174,
-        223
+        175,
+        224
       ],
       "tree_path": "fn.hoverHint",
       "source_hash": "sha256:d6a22a12ef2fb545d1e45af6055672b12fe25bbb72ee8ce5773cbc91b3ac3f10",
@@ -149,13 +149,13 @@
     {
       "item": "sceneHint",
       "reviewed": true,
-      "intent": "按视图返回兜底场景提示（grade 与 particles 返回 null），播放中在 actions 首位前置 Space 暂停提示。",
+      "intent": "按视图返回兜底场景提示（grade、particles 与 three 按需返回），播放中在首位前置 Space 暂停提示。",
       "source_span": [
-        290,
-        302
+        291,
+        303
       ],
       "tree_path": "fn.sceneHint",
-      "source_hash": "sha256:d24f2822239183bb9ddb6a757d3422076f0b39f43226fa213c1895fcfb165624",
+      "source_hash": "sha256:2f63680183579082aebee671f05ea1ffa68f53836c110e5a3543a335223e4a1b",
       "source_anchor": "export function sceneHint(ctx: HintContext): Hint | null {"
     },
     {
@@ -163,8 +163,8 @@
       "reviewed": true,
       "intent": "按时间轴片段总数与选中数量（0 / 1 / 多选）生成对应操作提示，单选含专用编辑页时置顶双击提示。",
       "source_span": [
-        304,
-        342
+        305,
+        343
       ],
       "tree_path": "fn.timelineScene",
       "source_hash": "sha256:87aa1ad8d04a9e5230af2ed71f3d9d080c38ec73e7f1d373ccfc7dcdebe4c569",
@@ -175,8 +175,8 @@
       "reviewed": true,
       "intent": "按 3D 草稿页当前选中元素数（0 / 1 / 多个）生成对应操作提示，避免混入时间轴剪辑提示。",
       "source_span": [
-        351,
-        376
+        352,
+        377
       ],
       "tree_path": "fn.layoutScene",
       "source_hash": "sha256:f3eeed2c5cae98d2df23fa49c349e680ff9ab800f339f84ba7e7d1ab6f03134e",
@@ -187,8 +187,8 @@
       "reviewed": true,
       "intent": "按排版页选中元素数（0 / >=1）生成框选、全选或移动/微调/取消选择提示。",
       "source_span": [
-        378,
-        393
+        379,
+        394
       ],
       "tree_path": "fn.typoScene",
       "source_hash": "sha256:877d561b84831120c046211427d4f2a5426faa5de4b6fa373785e37ec4091f3e",

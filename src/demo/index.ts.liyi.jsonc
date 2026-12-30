@@ -18,13 +18,13 @@
     {
       "item": "normalizeMeta",
       "reviewed": true,
-      "intent": "校验并规范化 demo.json：强制 id 与目录名一致、标题非空、kind 合法，且全部引用素材须存在于共享素材表。",
+      "intent": "校验并规范化 demo.json：强制 id 与目录名一致、标题非空、kind 与可选 palette 合法，且引用素材须存在于共享素材表。",
       "source_span": [
         40,
-        67
+        75
       ],
       "tree_path": "fn.normalizeMeta",
-      "source_hash": "sha256:963d66d62e1bc07a0256157ac8fa6b3b1a21115fe1acbaf3f7cb76c0102497ee",
+      "source_hash": "sha256:eda0e8638f910b73120a7a211e61c0d0a0bd1a93ab213d1587319c95d1b0bd65",
       "source_anchor": "function normalizeMeta(id: string, raw: unknown): DemoMeta {"
     },
     {
@@ -32,8 +32,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        69,
-        71
+        77,
+        79
       ],
       "tree_path": "fn.entryKey",
       "source_hash": "sha256:e95811467fe10aa08fc1ea2a8f18224922e4e0aae8648c5b9a8f6eec97ac9205",
@@ -44,8 +44,8 @@
       "reviewed": true,
       "intent": "懒加载并校验全部内置范例 demo.json，按 id 升序缓存结果；加载失败时清空缓存以便后续重试。",
       "source_span": [
-        76,
-        94
+        84,
+        102
       ],
       "tree_path": "fn.listDemoMetas",
       "source_hash": "sha256:4d6d3a530927cc68973b97a8a72df7891b940e7ad3947ac2945067a5aa7bb4c7",
@@ -54,13 +54,13 @@
     {
       "item": "listDemoIndex",
       "reviewed": true,
-      "intent": "返回剥离内部 assets 字段的内置范例公共索引视图列表。",
+      "intent": "返回剥离内部 assets 字段并规范化词表与 palette 后的内置范例公共索引列表。",
       "source_span": [
-        97,
-        108
+        105,
+        118
       ],
       "tree_path": "fn.listDemoIndex",
-      "source_hash": "sha256:828138fefa3b7b5d0946e297527ede34555ddcfdbe81b96e42d5d88056d4237e",
+      "source_hash": "sha256:6d55675defa9dcd6222bd670f52ed61acf815843025d985061740b0b152b5cfd",
       "source_anchor": "export async function listDemoIndex(): Promise<DemoMetaView[]> {"
     },
     {
@@ -68,8 +68,8 @@
       "reviewed": true,
       "intent": "按 id 懒加载范例并经 parseProject 与 migrateProject 迁移恢复，校验工程素材均在 demo.json 声明后补全共享媒体池。",
       "source_span": [
-        116,
-        141
+        126,
+        151
       ],
       "tree_path": "fn.loadDemo",
       "source_hash": "sha256:c05a8bf12f0ac0e584d8a5f186700090279587c1c4543cea66b15d9ace9bf725",

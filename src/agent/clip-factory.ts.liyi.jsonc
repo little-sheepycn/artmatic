@@ -68,8 +68,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        205,
-        218
+        243,
+        256
       ],
       "tree_path": "interface.EffectClipInput",
       "source_hash": "sha256:9d7f961fcb5453412b3c7b2599a8543561f058c79f05f04dd2485515ae50fd42",
@@ -80,12 +80,24 @@
       "reviewed": true,
       "intent": "校验时间跨度、affectDepth 非负整数、boundClipId 非空串及二者互斥约束，补齐默认 fadeSec 与特效实例 id 后构造 EffectClip（affectDepth 为 0 时省略字段）。",
       "source_span": [
-        221,
-        252
+        259,
+        290
       ],
       "tree_path": "fn.makeEffectClip",
       "source_hash": "sha256:00a31d21d9c04edfe60d6f64637e20d6ef9d89dcc5dc01efaa82b45d025b7a28",
       "source_anchor": "export function makeEffectClip(input: EffectClipInput): EffectClip {"
+    },
+    {
+      "item": "makeAudioClip",
+      "reviewed": true,
+      "intent": "校验时间区间与非空 assetId 后构造字段完整的音频片段（忽略非正淡变与零增益）。",
+      "source_span": [
+        220,
+        241
+      ],
+      "tree_path": "fn.makeAudioClip",
+      "source_hash": "sha256:40b117bf56a9766076b0eb6c9940e45e710d47375373a6edcc29f7e30864bc0c",
+      "source_anchor": "export function makeAudioClip(input: AudioClipInput): AudioClip {"
     }
   ]
 }

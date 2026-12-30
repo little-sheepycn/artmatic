@@ -9,9 +9,9 @@
       "intent": "=self-doc",
       "source_span": [
         8,
-        324
+        325
       ],
-      "source_hash": "sha256:20a6dcbbd951c9758e6e3849aa67c2ce300352eb049f840093eb0cd26f8d8786",
+      "source_hash": "sha256:a10c9247ec846079db2ba533c4385b5edd31337468f93fa15c9873289dd65c1f",
       "source_anchor": "export const inspector = {"
     }
   ]

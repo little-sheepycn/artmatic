@@ -126,13 +126,13 @@
     {
       "item": "getCapabilities",
       "reviewed": true,
-      "intent": "构造全量或按 ids 过滤的引擎能力清单（全量按注册表 revision 与 detail 缓存），全量默认隐藏归档项而按 ids 过滤可查出；同时输出别名表、3D 草稿目录与跨子系统 features 语义契约。",
+      "intent": "构造全量或按 ids 过滤的引擎能力清单（按注册表 revision、detail 与 profile 缓存），极简 Profile 下裁剪禁用能力并前置 features.three；全量默认隐藏归档项。",
       "source_span": [
         342,
-        705
+        709
       ],
       "tree_path": "fn.getCapabilities",
-      "source_hash": "sha256:4856ef652fcaa48056275dff270bf8918e4f56bfa1f7e1cc7f7739b8509ffd0e",
+      "source_hash": "sha256:11224092941a00fea3904930b6169354947a2c4c23507f1d114700f175c3833e",
       "source_anchor": "export function getCapabilities(opt?: { detail?: CapabilityDetail; ids?: string[] }): Capabilities {"
     },
     {
@@ -140,8 +140,8 @@
       "reviewed": true,
       "intent": "构建完整排版能力清单，包含图形参数支持矩阵、坐标与单位契约、SVG 生成器表、配色与槽位、字体清单（缺省 os='other'）及图片/图标/动画/脚本/手绘与布局能力声明。",
       "source_span": [
-        715,
-        1166
+        719,
+        1170
       ],
       "tree_path": "fn.getTypographyCapabilities",
       "source_hash": "sha256:b0bee08d33bddafda22854f085601b9c1058e8c9a655210ff540e8158210b9ad",
@@ -152,8 +152,8 @@
       "reviewed": true,
       "intent": "定义 get_typography_capabilities 支持分段读取的顶层段键顺序白名单。",
       "source_span": [
-        1169,
-        1195
+        1173,
+        1199
       ],
       "source_hash": "sha256:eefd298171e3a875579ff06dc89d71165c1732a5ff3dc4a30b56c811d76fae47",
       "source_anchor": "export const TYPOGRAPHY_CAPABILITY_SECTIONS = ["
@@ -163,8 +163,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        1197,
-        1197
+        1201,
+        1201
       ],
       "tree_path": "type.TypographyCapabilitySection",
       "source_hash": "sha256:1c03fbc28daf700fdc877147f8c61416a29fe8c35e974832e3ebda6b925d737b",
@@ -175,8 +175,8 @@
       "reviewed": true,
       "intent": "将可选字符串数组清洗为去首尾空白、非空且按原序去重的键列表，非数组返回空列表。",
       "source_span": [
-        1199,
-        1211
+        1203,
+        1215
       ],
       "tree_path": "fn.cleanKeys",
       "source_hash": "sha256:36688e29c24cc8570d3ab3ebef11ab8016e0740d2a18f7cc6a35606c04c16442",
@@ -187,8 +187,8 @@
       "reviewed": true,
       "intent": "按 sections 与 generatorIds 裁剪排版能力清单：未知段名报错并列 validSections；未筛选时仅返回各段字符数索引防超 20K 截断；仅传 generatorIds 时过滤 generators。",
       "source_span": [
-        1224,
-        1269
+        1228,
+        1273
       ],
       "tree_path": "fn.selectTypographyCapabilities",
       "source_hash": "sha256:091a004913dfdb56cb9e15a5c4f25eb63a2d31fe03ddb19c471b10611289a360",
@@ -199,8 +199,8 @@
       "reviewed": true,
       "intent": "按 id 从 SVG_GENERATORS 查找程序化图形规格并返回默认参数映射，未命中返回空对象。",
       "source_span": [
-        1272,
-        1275
+        1276,
+        1279
       ],
       "tree_path": "fn.svgGenDefaults",
       "source_hash": "sha256:7daa64bd30147f5cb6765ecddcf44242d83c33b4731d1b001ec7a017611c739b",

@@ -1,0 +1,43 @@
+// liyi v0.1 spec file
+{
+  "version": "0.1",
+  "source": "src/ui/plugins/plugin-export.ts",
+  "specs": [
+    {
+      "item": "supportsDirectoryExport",
+      "reviewed": true,
+      "intent": "=trivial",
+      "source_span": [
+        36,
+        38
+      ],
+      "tree_path": "fn.supportsDirectoryExport",
+      "source_hash": "sha256:e4debe254879e0e52cbc3772d822502a77b08a8a960e4a1a3c33cd6f572d8dc2",
+      "source_anchor": "export function supportsDirectoryExport(): boolean {"
+    },
+    {
+      "item": "prepareExportTarget",
+      "reviewed": true,
+      "intent": "必须在用户点击手势激活期内最先弹出保存文件或选目录对话框；取消返回 null，不支持目录导出时抛错。",
+      "source_span": [
+        44,
+        82
+      ],
+      "tree_path": "fn.prepareExportTarget",
+      "source_hash": "sha256:5ff70618bc77932fa254ec2599a7c9e824a8d36f87ea78580d370e7eadc5c7a1",
+      "source_anchor": "export async function prepareExportTarget("
+    },
+    {
+      "item": "runPluginExporter",
+      "reviewed": true,
+      "intent": "编排插件导出全流程：先在手势内准备落盘目标，再获取 export-gate 互斥锁并挂载 AbortController 与进度条；组装 assets/typography/eval/renderFrame/output 上下文，失败或取消中止写入并还原预览。",
+      "source_span": [
+        108,
+        253
+      ],
+      "tree_path": "fn.runPluginExporter",
+      "source_hash": "sha256:fba4230e29ceb049bea95422112ad2fe1485620b4b6c6a1622486777922f838c",
+      "source_anchor": "export async function runPluginExporter("
+    }
+  ]
+}

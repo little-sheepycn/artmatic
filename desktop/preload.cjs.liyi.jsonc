@@ -6,12 +6,12 @@
     {
       "item": "api",
       "reviewed": true,
-      "intent": "构建沙箱安全的 window.artmaticHost 白名单桥：禁止暴露 fs/path/process，仅提供选择器、受权读与监听、拖拽 File 同步授权（pathForFile）、路径工程读写（fs.*）、容量查询及单向壳动作（shell.*）。",
+      "intent": "构建沙箱安全的 window.artmaticHost 白名单桥：禁止暴露 fs/path/process，仅提供选择器、受权读与监听、拖拽 File 同步授权（pathForFile）、路径工程读写（fs.*，含受限 globalPluginsDir）、容量查询及单向壳动作（shell.*）。",
       "source_span": [
         17,
-        97
+        98
       ],
-      "source_hash": "sha256:7e2e0257be2af86506dcfb55c3cac53aebe842a9fc024fd9f774c7182b5a9efe",
+      "source_hash": "sha256:c5ba81495cce3079e7f5d4df525b3950e60e1aad086763922de46c9a981d6eb8",
       "source_anchor": "const api = {"
     },
     {
@@ -19,8 +19,8 @@
       "reviewed": true,
       "intent": "仅当进程含 --artmatic-smoke 参数时附加冒烟测试方法，并通过 contextBridge 将 api 暴露为 window.artmaticHost。",
       "source_span": [
-        99,
-        106
+        100,
+        107
       ],
       "source_hash": "sha256:7cba6074c446b2a4c82112dfaa55490ec81e19f417c6b10bb489cf6d76317ee7",
       "source_anchor": "if (SMOKE) {"

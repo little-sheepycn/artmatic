@@ -8,8 +8,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        38,
-        38
+        39,
+        39
       ],
       "source_hash": "sha256:812d651808ed4ff7032657c35b61a8c4412c1c8a0379b8fb13ee3c8cc4932851",
       "source_anchor": "export const PACK_KIND = 'artmatic/project';"
@@ -19,8 +19,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        39,
-        39
+        40,
+        40
       ],
       "source_hash": "sha256:e7ebb742bdc0c2bc086ec014b10e6396953d1c36d8c5b941a36d5b770d8b12ef",
       "source_anchor": "export const PACK_FORMAT = 1;"
@@ -30,8 +30,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        40,
-        40
+        41,
+        41
       ],
       "source_hash": "sha256:f4bb69f9d40c5a4dda44dc1c0be55c9b00318f4650fa42263b85c1aecd623a59",
       "source_anchor": "export const MANIFEST_FILE = 'manifest.json';"
@@ -41,8 +41,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        42,
-        51
+        43,
+        52
       ],
       "tree_path": "interface.PackAsset",
       "source_hash": "sha256:90b029e920deb40018412aa890dfc723ce8be08676af41caaae8bf61a0a430a2",
@@ -53,8 +53,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        53,
-        60
+        54,
+        61
       ],
       "tree_path": "interface.PackManifest",
       "source_hash": "sha256:becd1c7a13b3718281f796f3ba0edaddcc3c4e9ad8315a809b0a7e2a076b03df",
@@ -65,8 +65,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        62,
-        68
+        63,
+        69
       ],
       "tree_path": "interface.PackInput",
       "source_hash": "sha256:225015bc1be81e5f67ca9a5ebd94c42809b1639e4ac3ca25e81049a3e4090a06",
@@ -77,11 +77,11 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        70,
-        75
+        71,
+        78
       ],
       "tree_path": "interface.PackReport",
-      "source_hash": "sha256:2aeb8ad0734836eb8dcadce72d7e0ff236a3e6575e9ba991c3edbdd3d3e979f9",
+      "source_hash": "sha256:0fe7fc82a976ad8c30b543129e4885f4adce1c356e43a179c2810667e90312d1",
       "source_anchor": "export interface PackReport {"
     },
     {
@@ -89,8 +89,8 @@
       "reviewed": true,
       "intent": "生成自包含打包台账：剥离本机 local 路径，将非 generated 条目统一物化为 bundled 的 project 路径；generated 清空位置。",
       "source_span": [
-        83,
-        104
+        86,
+        107
       ],
       "tree_path": "fn.packLedger",
       "source_hash": "sha256:8bf7124e571a71f20d4b79de3a004097613274c87f3e812497a40989472984a7",
@@ -99,13 +99,13 @@
     {
       "item": "packProject",
       "reviewed": true,
-      "intent": "流式打包工程为 store-only ZIP64：剔除缺流或无效体积的素材并拒绝路径碰撞，将 manifest.json 置于包首，随后依次写入 project.json、assets.json 与素材流，返回统计与缺失名单。",
+      "intent": "流式打包工程为 store-only ZIP64：剔除缺流或无效体积的素材并拒绝路径碰撞，将 manifest.json 置于包首，随后依次写入 project.json、assets.json 与素材流；不打入可执行插件 JS，仅在报告中返回 referencedPlugins。",
       "source_span": [
-        106,
-        200
+        109,
+        208
       ],
       "tree_path": "fn.packProject",
-      "source_hash": "sha256:7ddcca3d2ada821422c3d8aed9b08d37135a077483ddef64c43df7dffdf22e79",
+      "source_hash": "sha256:9b254793de9a0673bbb565123759781358ba186b5a44426f001f33f232caf5c1",
       "source_anchor": "export async function packProject(input: PackInput): Promise<PackReport> {"
     },
     {
@@ -113,8 +113,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        211,
-        217
+        219,
+        225
       ],
       "tree_path": "interface.UnpackResult",
       "source_hash": "sha256:ea1bed830cecedfe4f2c42ba0784a33e5e03591fc146e863367641019fbff79d",
@@ -125,8 +125,8 @@
       "reviewed": true,
       "intent": "从工程包读取并校验 manifest.json：拒绝非 ZIP、缺清单、坏 JSON、未知 kind、高于支持的版本号及缺核心字段的包。",
       "source_span": [
-        219,
-        246
+        227,
+        254
       ],
       "tree_path": "fn.readManifest",
       "source_hash": "sha256:e9d164bf98cea3c2d22761630e3a4e6122bf6c4221b64a76dda47bd39f446ac1",
@@ -137,8 +137,8 @@
       "reviewed": true,
       "intent": "安全解包工程：写盘前验 manifest、project.json 体积/CRC 与上限，拒越界及未知条目（跳过 plugins/ 告警）；随后按「素材验 CRC（败删半成品）→ assets.json → project.json」落盘。",
       "source_span": [
-        254,
-        361
+        262,
+        369
       ],
       "tree_path": "fn.unpackProject",
       "source_hash": "sha256:b1282438c59143013ec88b84e181045614fe6b2aa3d64b34ce48d8d830600049",
@@ -149,8 +149,8 @@
       "reviewed": true,
       "intent": "当包内缺少 assets.json 时，依据 PackManifest.assets 条目重建全 bundled 模式的 AssetLedger。",
       "source_span": [
-        363,
-        384
+        371,
+        392
       ],
       "tree_path": "fn.ledgerFromManifest",
       "source_hash": "sha256:a0246c95547c418543453707e02022aebe93f7581c6c2e5feea71d8e2b52e102",
@@ -161,8 +161,8 @@
       "reviewed": true,
       "intent": "读取单个 ZIP 条目的全部数据块并合并为连续 Uint8Array。",
       "source_span": [
-        386,
-        390
+        394,
+        398
       ],
       "tree_path": "fn.readAll",
       "source_hash": "sha256:7871266b5d6351f93a8b8ffc0c64638bb878d86b39ae53c105a0e0057e94c0fa",
@@ -173,8 +173,8 @@
       "reviewed": true,
       "intent": "将 Uint8Array 分片数组顺序拷贝拼接为单个 Uint8Array。",
       "source_span": [
-        392,
-        400
+        400,
+        408
       ],
       "tree_path": "fn.concatBytes",
       "source_hash": "sha256:082c094f8214f2bbef86614795eadf47d1d9578fb19f4f009d3451079f808612",

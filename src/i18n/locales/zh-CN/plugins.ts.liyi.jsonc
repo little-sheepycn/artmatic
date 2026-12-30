@@ -6,12 +6,12 @@
     {
       "item": "plugins",
       "reviewed": true,
-      "intent": "插件管理器中文文案表（pl.*）：包含状态、无沙箱任意代码执行风险提示、缺失与操作反馈，其中 pl.issue.* 须以驼峰键名与 PluginIssueCode 保持一一对应。",
+      "intent": "插件中文文案表（pl.*）：涵盖无沙箱风险提示与操作反馈，其中 pl.issue.* 须以驼峰键名与 PluginIssueCode 一一对应。",
       "source_span": [
         27,
-        147
+        198
       ],
-      "source_hash": "sha256:b566aa388659063793bef85f0997cc708bbe309e8dde29e676641c4de8ce6d60",
+      "source_hash": "sha256:23d97abeb2dc97b5352207cb5271a09e1be11729a334340fe3837ffd8044fc5d",
       "source_anchor": "export const plugins = {"
     }
   ]

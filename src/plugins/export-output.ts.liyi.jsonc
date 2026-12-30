@@ -1,0 +1,43 @@
+// liyi v0.1 spec file
+{
+  "version": "0.1",
+  "source": "src/plugins/export-output.ts",
+  "specs": [
+    {
+      "item": "sanitizeExportRelPath",
+      "reviewed": true,
+      "intent": "校验并拆解插件导出相对路径，拒绝空串、绝对路径、盘符前缀、空字节及 '.'/'..' 段。",
+      "source_span": [
+        15,
+        35
+      ],
+      "tree_path": "fn.sanitizeExportRelPath",
+      "source_hash": "sha256:96820a8b75bb5b18b6f18fffa9bb048621165b8afc309e5c177faaa3631e79dd",
+      "source_anchor": "export function sanitizeExportRelPath(raw: string): string[] {"
+    },
+    {
+      "item": "throwIfExportAborted",
+      "reviewed": true,
+      "intent": "取消信号已触发时立即抛出 AbortError。",
+      "source_span": [
+        43,
+        49
+      ],
+      "tree_path": "fn.throwIfExportAborted",
+      "source_hash": "sha256:175401f6d06aba1af0fe6ea7297b60365bb731298833133cdcf3381369eb0237",
+      "source_anchor": "export function throwIfExportAborted(signal: AbortSignal): void {"
+    },
+    {
+      "item": "createExportOutput",
+      "reviewed": true,
+      "intent": "创建模式受限的 PluginExportOutput：严格校验调用方法与目标模式一致、路径合法性及取消信号；writeZip 经 fflate 增量流式打包，writeDirectory 原子写盘。",
+      "source_span": [
+        63,
+        216
+      ],
+      "tree_path": "fn.createExportOutput",
+      "source_hash": "sha256:12961e1cf4e37f987d320c4eaffd3e80a68c2c76d9135e51070988af4fd4532a",
+      "source_anchor": "export function createExportOutput(opts: {"
+    }
+  ]
+}

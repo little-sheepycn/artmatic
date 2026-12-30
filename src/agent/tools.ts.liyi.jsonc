@@ -66,12 +66,12 @@
     {
       "item": "AGENT_TOOLS",
       "reviewed": true,
-      "intent": "应用内 Agent 工具声明真源（与 mcp/tools.mjs 名前缀与必填项对齐），声明描述、参数 Schema、writes 事务标记及 meta/slow/appOnly/requires。",
+      "intent": "应用内 Agent 工具声明唯一真源，与 mcp/tools.mjs 保持一一对等。",
       "source_span": [
         413,
-        2772
+        2805
       ],
-      "source_hash": "sha256:b7dc88cd3d3988e7dd5d42a2b9fff0452f23cf3bf9286d61d95ecd44be53762d",
+      "source_hash": "sha256:83f9f6b28e750e1997f7d3e65b1b7e8a0bb2654b65256f6bafa08f561187903c",
       "source_anchor": "export const AGENT_TOOLS: ToolSpec[] = ["
     },
     {
@@ -79,8 +79,8 @@
       "reviewed": true,
       "intent": "由 AGENT_TOOLS 派生的工具名到 ToolSpec 唯一映射索引。",
       "source_span": [
-        2775,
-        2775
+        2814,
+        2814
       ],
       "source_hash": "sha256:e8576de87fc6679a1d7acafadc2009abbd6a4e854b4d08b1bd7c94186daf3912",
       "source_anchor": "export const TOOL_BY_NAME = new Map(AGENT_TOOLS.map((t) => [t.name, t]));"
@@ -90,8 +90,8 @@
       "reviewed": true,
       "intent": "将单个 ToolParam 转为 JSON Schema 属性：json 提供 schema 时合并嵌套结构并保留 desc/enum，size 与 frameRange 禁止额外属性。",
       "source_span": [
-        2779,
-        2834
+        2818,
+        2873
       ],
       "tree_path": "fn.paramSchema",
       "source_hash": "sha256:a5d7e040439c96a0a9c6e20ac6b402b83256ff0807bbb0843d38418a50df99a2",
@@ -102,8 +102,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        2836,
-        2839
+        2875,
+        2878
       ],
       "tree_path": "interface.OpenAiTool",
       "source_hash": "sha256:7eccc5f5ad3f7c8627a66e4c8757d9d558bdc4bd194ee43116eb6341ff1101dc",
@@ -114,8 +114,8 @@
       "reviewed": true,
       "intent": "将 ToolSpec 的 params 列表编译为禁用 additionalProperties 的顶层 JSON Schema object（OpenAI 与 Anthropic 共用）。",
       "source_span": [
-        2848,
-        2856
+        2887,
+        2895
       ],
       "tree_path": "fn.toolParameters",
       "source_hash": "sha256:e99ef24a9722a15e975f8309ecfbea51a653d7bf421a85a0eb76d80e970b6bd7",
@@ -126,8 +126,8 @@
       "reviewed": true,
       "intent": "将指定工具列表映射为 OpenAI Chat Completions 所需的 function tool 描述数组。",
       "source_span": [
-        2859,
-        2864
+        2898,
+        2903
       ],
       "tree_path": "fn.openAiTools",
       "source_hash": "sha256:ad53e609272d5cf8a5f82bbd16ac718e40ea61893cf5d6ef9c8ceea79f7e5054",

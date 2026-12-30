@@ -1,0 +1,42 @@
+// liyi v0.1 spec file
+{
+  "version": "0.1",
+  "source": "src/plugins/static-peek.ts",
+  "specs": [
+    {
+      "item": "PluginStaticPeek",
+      "reviewed": true,
+      "intent": "=self-doc",
+      "source_span": [
+        10,
+        18
+      ],
+      "source_hash": "sha256:2242f7c5762024ae7bbe2d987fe49c7986b63e99b327fc3d6d735031754d3439",
+      "source_anchor": "export interface PluginStaticPeek {"
+    },
+    {
+      "item": "findManifestObject",
+      "reviewed": true,
+      "intent": "从模块顶层 AST 定位 export const plugin 对象字面量（优先）或 export default 对象字面量。",
+      "source_span": [
+        41,
+        65
+      ],
+      "tree_path": "fn.findManifestObject",
+      "source_hash": "sha256:9eb2f073e5da439c8d8fa0bbbc54a129cbe4c868a98d2dbef538f4fcfec39a2f",
+      "source_anchor": "function findManifestObject(ast: AstNode): AstNode | null {"
+    },
+    {
+      "item": "peekPluginSource",
+      "reviewed": true,
+      "intent": "通过动态加载 acorn 静态解析插件清单的 id/name/version/apiVersion/permissions，绝不执行源码且永不抛错；非字面量权限标记为 'dynamic'。",
+      "source_span": [
+        77,
+        144
+      ],
+      "tree_path": "fn.peekPluginSource",
+      "source_hash": "sha256:09f0a4ad6bdf01d54cd8f92c155275a17d41783ae71c655a109d40ff066b6037",
+      "source_anchor": "export async function peekPluginSource(source: string): Promise<PluginStaticPeek> {"
+    }
+  ]
+}

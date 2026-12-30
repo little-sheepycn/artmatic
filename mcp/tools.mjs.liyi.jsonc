@@ -81,9 +81,9 @@
       "intent": "MCP 工具声明唯一真源：同时驱动 tools/list JSON Schema 与入参校验，统一采用秒制时间与整数帧号字段约定。",
       "source_span": [
         508,
-        2340
+        2368
       ],
-      "source_hash": "sha256:29f77d29f690d71a73874b4a8e45326c7441be2844a5be87ec8c7a1af777754a",
+      "source_hash": "sha256:78f6b5b77296960048b88ef3bf54bb00df7e21bb9ab37600907463fb575e82e1",
       "source_anchor": "export const TOOLS = ["
     },
     {
@@ -91,8 +91,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        2342,
-        2342
+        2374,
+        2374
       ],
       "source_hash": "sha256:e68df9cb091149ae99aa787b358fb17a574a4dcd0e7cd391614278bfeaacdf26",
       "source_anchor": "export const TOOL_BY_NAME = new Map(TOOLS.map((tool) => [tool.name, tool]));"
@@ -102,8 +102,8 @@
       "reviewed": true,
       "intent": "将 TOOLS 转换为符合 MCP tools/list 协议的 { name, description, inputSchema } 描述符列表。",
       "source_span": [
-        2345,
-        2351
+        2377,
+        2383
       ],
       "tree_path": "fn.listToolDescriptors",
       "source_hash": "sha256:649457f0dcc796650735504e1b2c3864066ae114c382642caa7aafa100a9163d",

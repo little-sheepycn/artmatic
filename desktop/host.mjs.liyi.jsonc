@@ -64,13 +64,13 @@
     {
       "item": "installHost",
       "reviewed": true,
-      "intent": "安装受控宿主：PermitBook 持久化自选路径，拒绝未放行读写监视；artmatic-asset:// 仅认 token 并支持 Range(206)/HEAD/CORS；写入原子重命名；外链限 http/https，冒烟后门仅测试标志注册。",
+      "intent": "安装受控宿主：PermitBook 持久化自选路径，受保护非工程根（如 userData/plugins）允许读写子项但禁止 fsRemove 删除根自身，拒绝未放行读写监视；artmatic-asset:// 仅认 token 并支持 Range(206)/HEAD/CORS；写入原子重命名；外链限 http/https，冒烟后门仅测试标志注册。",
       "source_span": [
         168,
-        641
+        656
       ],
       "tree_path": "fn.installHost",
-      "source_hash": "sha256:9bd390f9f2622d4620e335733ccc03127f5a8d22f19373a77e1b246abe0ad206",
+      "source_hash": "sha256:350917aa29d4bacd0430567f0153fed6f400f6e7377ced7972b6276b891b29db",
       "source_anchor": "export function installHost({ app, protocol, ipcMain, dialog, shell }) {"
     },
     {
@@ -78,8 +78,8 @@
       "reviewed": true,
       "intent": "以独立窗口（mode: 'detach'）切换 DevTools，防止停靠底部挤压固定像素布局的舞台与时间轴。",
       "source_span": [
-        649,
-        654
+        664,
+        669
       ],
       "tree_path": "fn.toggleDevTools",
       "source_hash": "sha256:6b56939a6dc6a66862a3d732b5329f918ad3dc558f5a96547b4ff52cd2b78836",
@@ -90,8 +90,8 @@
       "reviewed": true,
       "intent": "注册无返回值窗口动作 IPC：在非 macOS 容错更新 TitleBarOverlay 外观，响应独立 DevTools、重载与退出请求，不得暴露 BrowserWindow。",
       "source_span": [
-        671,
-        699
+        686,
+        714
       ],
       "tree_path": "fn.installWindowShell",
       "source_hash": "sha256:60a49b601e56b81b8311e3d296874481f8d7f3d515829c042a51541e8bc9ac3d",

@@ -100,14 +100,14 @@
     },
     {
       "item": "ProjectStore",
-      "reviewed": true,
-      "intent": "工程唯一事实源：所有工程写入必须经由 commit 或事务 API 驱动整工程 JSON 快照撤销栈，并严格区分重绘信号 version 与内容版本 docVersion。",
+      "reviewed": false,
+      "intent": "工程唯一事实源：所有工程写入必须经由 commit 或可嵌套 savepoint / 批处理事务 API 驱动整工程 JSON 快照撤销栈，并严格区分重绘信号 version 与内容版本 docVersion。",
       "source_span": [
         174,
-        2105
+        2111
       ],
       "tree_path": "class.ProjectStore",
-      "source_hash": "sha256:53f0716fe4e8de141cac35e6f1cbf89310e1039b77f57816e11eaf1d400651d3",
+      "source_hash": "sha256:fc73c2387b237dee497d0304aad8eec4783f22ed8ca149a8c3991344a8c5b9a3",
       "source_anchor": "export class ProjectStore {"
     },
     {
@@ -160,35 +160,35 @@
     },
     {
       "item": "ProjectStore.commit",
-      "reviewed": true,
-      "intent": "在撤销栈事务中执行工程修改回调，有实质变化时入栈并触发通知。",
+      "reviewed": false,
+      "intent": "在撤销栈事务中执行工程修改回调：批处理事务内仅递增 version 与 docVersion 而不逐条通知订阅者，其余在有实质变化时入栈并触发通知。",
       "source_span": [
         238,
-        240
+        246
       ],
       "tree_path": "class.ProjectStore::method.commit",
-      "source_hash": "sha256:5cf23bfba949fb3f835d69ff03e45c961714652b808561ad3f0e794daf805430",
+      "source_hash": "sha256:5decd35cfebf7f54a99b9095fe43ca63895d49ab8fcd75b272d1958d91120383",
       "source_anchor": "  commit(label: string, fn: (p: Project) => void): boolean {"
     },
     {
       "item": "ProjectStore.beginTx",
-      "reviewed": true,
-      "intent": "开启手势或复合事务并记录起点 docVersion，用于无变更或取消时回退脏状态。",
+      "reviewed": false,
+      "intent": "开启手势、复合或批处理事务（支持 savepoint 嵌套）并记录本层起点 docVersion，用于无变更或取消时回退脏状态。",
       "source_span": [
-        242,
-        245
+        248,
+        251
       ],
       "tree_path": "class.ProjectStore::method.beginTx",
-      "source_hash": "sha256:33b6bb30596d694c4ee2c6a8bd96d5748b62d759bd2261136e994a428222530e",
-      "source_anchor": "  beginTx(): void {"
+      "source_hash": "sha256:fd975122c89662298651e9fbbe280ce6c3def98a6f74fe2c15c02347e6f5f4ea",
+      "source_anchor": "  beginTx(opts?: { batch?: boolean }): void {"
     },
     {
       "item": "ProjectStore.inTx",
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        254,
-        256
+        260,
+        262
       ],
       "tree_path": "class.ProjectStore::method.inTx",
       "source_hash": "sha256:346b12414a076d6704621c9984da9a5d1b8d5195fa8f791d5c4365a443d1eec9",
@@ -199,8 +199,8 @@
       "reviewed": true,
       "intent": "在手势事务期间推送重绘并递增 docVersion，不写入撤销栈。",
       "source_span": [
-        262,
-        264
+        268,
+        270
       ],
       "tree_path": "class.ProjectStore::method.touch",
       "source_hash": "sha256:f3c94a0cf0280f3846c022fd676bdde4c9d4330b0543e21a609ae133edb77b74",
@@ -211,8 +211,8 @@
       "reviewed": true,
       "intent": "仅递增重绘版本 version 而不递增 docVersion，用于不改变工程内容的刷新通知。",
       "source_span": [
-        276,
-        278
+        282,
+        284
       ],
       "tree_path": "class.ProjectStore::method.invalidate",
       "source_hash": "sha256:fcab38ae324a288bcc6da2b819e3f3068cd9b6760932585e242d8c42b1fa4333",
@@ -221,25 +221,25 @@
     {
       "item": "ProjectStore.endTx",
       "reviewed": true,
-      "intent": "结束事务提交单条撤销记录；若终态无实质变化则将 docVersion 回退到事务起点并触发通知。",
+      "intent": "结束当前事务或 savepoint：若终态相对本层起点无实质变化，则将 docVersion 回退至本层起点并触发通知。",
       "source_span": [
-        280,
-        295
+        286,
+        301
       ],
       "tree_path": "class.ProjectStore::method.endTx",
-      "source_hash": "sha256:b6327569703c991b91a3bdf701948f98294734ea49ef52841819644c0cc80b37",
+      "source_hash": "sha256:fd2cef0ca4051b3de257efcd316e9d3fc3692e52bc6d957831ea4f0c569e9824",
       "source_anchor": "  endTx(label: string): boolean {"
     },
     {
       "item": "ProjectStore.cancelTx",
       "reviewed": true,
-      "intent": "回滚状态与 docVersion 至事务起点并触发重绘。",
+      "intent": "中止当前事务或 savepoint，回滚工程状态与 docVersion 至本层起点并触发重绘。",
       "source_span": [
-        298,
-        304
+        304,
+        310
       ],
       "tree_path": "class.ProjectStore::method.cancelTx",
-      "source_hash": "sha256:a241967b81926cf012c8cbe96d9880c8d75b0919411b2b819cb9e89a11129686",
+      "source_hash": "sha256:b40006e91805bb568bfad337a466188f82057d3d9cd62c5d00a7be5c9f2a3e5b",
       "source_anchor": "  cancelTx(): void {"
     },
     {
@@ -247,8 +247,8 @@
       "reviewed": true,
       "intent": "事务进行期间拒绝撤销并返回 false，其余回退命令栈状态。",
       "source_span": [
-        306,
-        310
+        312,
+        316
       ],
       "tree_path": "class.ProjectStore::method.undo",
       "source_hash": "sha256:985317b8a5d29c54e07a5ad94c4a45a15f7c82ad76a0b49062e49d4af7562d5a",
@@ -259,8 +259,8 @@
       "reviewed": true,
       "intent": "事务进行期间拒绝重做并返回 false，其余前进命令栈状态。",
       "source_span": [
-        312,
-        315
+        318,
+        321
       ],
       "tree_path": "class.ProjectStore::method.redo",
       "source_hash": "sha256:dccf2a5dc6fa3845422d87ef1f31df75ac3c49843946f0a1260024456026f22e",
@@ -271,8 +271,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        317,
-        319
+        323,
+        325
       ],
       "tree_path": "class.ProjectStore::method.canUndo",
       "source_hash": "sha256:a83ebf4d3c4ffe7fd7eccfc38397af25739e0b212978699c8a7f7a678ff5b348",
@@ -283,8 +283,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        321,
-        323
+        327,
+        329
       ],
       "tree_path": "class.ProjectStore::method.canRedo",
       "source_hash": "sha256:b0dc014cda95103e526cf37df0b4b98003ad18574b63f2bba6edc9bcf9e2ca38",
@@ -295,8 +295,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        327,
-        329
+        333,
+        335
       ],
       "tree_path": "class.ProjectStore::method.track",
       "source_hash": "sha256:44082af7d3aaa0a17cc12debb57dfe6fa760278464054db4de830e376166f21d",
@@ -307,8 +307,8 @@
       "reviewed": true,
       "intent": "唯一跨轨兼容判据：音频片段只进音频轨，其余只进视觉轨。",
       "source_span": [
-        335,
-        337
+        341,
+        343
       ],
       "tree_path": "class.ProjectStore::method.canHost",
       "source_hash": "sha256:ce1da2183d00b8ce64dbae3003d8a7d3bf161281cfa342deba3ea4e552858b36",
@@ -319,8 +319,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        340,
-        342
+        346,
+        348
       ],
       "tree_path": "class.ProjectStore::method.trackIndex",
       "source_hash": "sha256:8d305ec8353b0c9e84fd249f27ed5d532f244907475eab6f66a1105029018e02",
@@ -331,8 +331,8 @@
       "reviewed": true,
       "intent": "在工程所有轨道中按 ID 查找片段及其所属轨道，未找到返回 null。",
       "source_span": [
-        344,
-        350
+        350,
+        356
       ],
       "tree_path": "class.ProjectStore::method.findClip",
       "source_hash": "sha256:914525a24576dae2f0e4c99e99affb0b52346e7ff25a89489ed6f66c513d0081",
@@ -343,8 +343,8 @@
       "reviewed": true,
       "intent": "新建轨道：视觉轨默认插到最前（tracks[0] 最大 z 序）、音频轨默认接在末尾，可由 at 指定位置。",
       "source_span": [
-        365,
-        387
+        371,
+        393
       ],
       "tree_path": "class.ProjectStore::method.addTrack",
       "source_hash": "sha256:6eec4a736013f0263d1bb7876fccddc606169fa1dc799b692a68db3abc8b8f99",
@@ -355,8 +355,8 @@
       "reviewed": true,
       "intent": "删除轨道并将指向该轨片段的蒙版引用置为 { kind: 'none' }。",
       "source_span": [
-        389,
-        399
+        395,
+        405
       ],
       "tree_path": "class.ProjectStore::method.removeTrack",
       "source_hash": "sha256:1adb929f1eef4c4ce1c34fa27e7c635a6ec01d81ccdedbe61515ded8a5be4a53",
@@ -367,8 +367,8 @@
       "reviewed": true,
       "intent": "重排轨道顺序（视觉轨顺序决定合成 z 序），作为单笔撤销提交。",
       "source_span": [
-        408,
-        415
+        414,
+        421
       ],
       "tree_path": "class.ProjectStore::method.moveTrack",
       "source_hash": "sha256:229cf09d68f053ce63da813e2810f36d899c36c9c9b6a895cdbb74d6f15ac8e3",
@@ -379,8 +379,8 @@
       "reviewed": true,
       "intent": "提交更改指定轨道的启用状态。",
       "source_span": [
-        426,
-        431
+        432,
+        437
       ],
       "tree_path": "class.ProjectStore::method.setTrackEnabled",
       "source_hash": "sha256:e37d6b7a017dd285fdcb2d414fd12b3056771a9ad54fe628de284e8ab32695ca",
@@ -391,8 +391,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        433,
-        436
+        439,
+        442
       ],
       "tree_path": "class.ProjectStore::method.toggleTrackEnabled",
       "source_hash": "sha256:9065941c99fb52ff2f24ecf2fc37fc98cbf26cd6abeb90495a3d8171e8bb8367",
@@ -403,8 +403,8 @@
       "reviewed": true,
       "intent": "设置视觉轨内嵌音轨静音（音频轨不适用），关闭时删键保持 JSON 整洁。",
       "source_span": [
-        444,
-        451
+        450,
+        457
       ],
       "tree_path": "class.ProjectStore::method.setTrackMuted",
       "source_hash": "sha256:fec2f7f4ca0f80bd891354c8ccbc21a240847ed154f6479663b461a0a0e64242",
@@ -415,8 +415,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        453,
-        456
+        459,
+        462
       ],
       "tree_path": "class.ProjectStore::method.toggleTrackMuted",
       "source_hash": "sha256:dd2925ca661281476e692c84a6d483e7779a0db32129309c0000a721d98b98ca",
@@ -427,8 +427,8 @@
       "reviewed": true,
       "intent": "修改轨道名称；修剪后为空串则拒绝写入。",
       "source_span": [
-        459,
-        466
+        465,
+        472
       ],
       "tree_path": "class.ProjectStore::method.renameTrack",
       "source_hash": "sha256:0b02442b6020c896aee2bbfa2e585e201d574f4b719b5c23e0136deb40e721c1",
@@ -439,8 +439,8 @@
       "reviewed": true,
       "intent": "提交将单个片段落位到指定轨道，无法落位时不写入。",
       "source_span": [
-        470,
-        475
+        476,
+        481
       ],
       "tree_path": "class.ProjectStore::method.addClip",
       "source_hash": "sha256:7d9bfa30f757f438028e2c0dca8ee9a45bbe1814a84b388297552a68f52902bb",
@@ -451,8 +451,8 @@
       "reviewed": true,
       "intent": "唯一落点几何实现：目标位置被占时顺延到覆盖片段末尾空档并按空档裁短，允许撑长工程时长。",
       "source_span": [
-        486,
-        504
+        492,
+        510
       ],
       "tree_path": "class.ProjectStore::method.placeInto",
       "source_hash": "sha256:fff52dff263efb6cbf9c3ec7e82360ea88abbd0b798ec55749c22af60f59dc7d",
@@ -463,8 +463,8 @@
       "reviewed": true,
       "intent": "在一笔撤销内批量落位粘贴片段，返回成功落位条数。",
       "source_span": [
-        517,
-        528
+        523,
+        534
       ],
       "tree_path": "class.ProjectStore::method.pasteClips",
       "source_hash": "sha256:ade13951670f88900e9ac728a28c006be78e9325d775c0679d8740a9526009fe",
@@ -475,8 +475,8 @@
       "reviewed": true,
       "intent": "修改片段名称；空名或未变化时不写库不入栈。",
       "source_span": [
-        537,
-        547
+        543,
+        553
       ],
       "tree_path": "class.ProjectStore::method.renameClip",
       "source_hash": "sha256:0291fb1ba15d079f37e3e5ff9deb5f20dd890a4742cc79c3acc0de631013d4a5",
@@ -487,8 +487,8 @@
       "reviewed": true,
       "intent": "在一笔撤销内批量开关片段 hidden 标记（显示时删键而非写 false），不改变几何位置。",
       "source_span": [
-        559,
-        571
+        565,
+        577
       ],
       "tree_path": "class.ProjectStore::method.setClipsHidden",
       "source_hash": "sha256:2af7df503a36fdf0e5bfc9f753aabfb4777b10191693477aa8598e78444b6f72",
@@ -499,8 +499,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        573,
-        576
+        579,
+        582
       ],
       "tree_path": "class.ProjectStore::method.toggleClipHidden",
       "source_hash": "sha256:5f44427b002b7cf9f0950dac086a0ffc274ac7f2fa285e762fe1ff637370fbda",
@@ -511,8 +511,8 @@
       "reviewed": true,
       "intent": "删除片段及其关联音频片段，支持同笔提交的波纹补位并清理悬空引用。",
       "source_span": [
-        578,
-        588
+        584,
+        594
       ],
       "tree_path": "class.ProjectStore::method.removeClip",
       "source_hash": "sha256:2b23e5980ce82d6d80f0ee9e6813fed4cb62587177c7c68aaf3810ba54e2be3d",
@@ -523,8 +523,8 @@
       "reviewed": true,
       "intent": "在一笔撤销内批量删除片段及其关联音频，按选项执行同笔波纹补位。",
       "source_span": [
-        600,
-        616
+        606,
+        622
       ],
       "tree_path": "class.ProjectStore::method.removeClips",
       "source_hash": "sha256:12f40922bfa9e656ffefdb87e17391246a39bc146e17ede5494e1ec948d3fd7c",
@@ -535,8 +535,8 @@
       "reviewed": true,
       "intent": "收集指定片段 ID 集合对应的轨道与时间区间列表。",
       "source_span": [
-        619,
-        627
+        625,
+        633
       ],
       "tree_path": "class.ProjectStore::method.spansOf",
       "source_hash": "sha256:7c3e492419655a54a480a1c55f71eed72282e46cd7cb6f44d6089c5aef152675",
@@ -547,8 +547,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        630,
-        633
+        636,
+        639
       ],
       "tree_path": "class.ProjectStore::method.linkedAudioIdIn",
       "source_hash": "sha256:fdec73f23ae3cb0f9bb1f84d59b9a4edeb0fa46be7cae15a1f09ef5f12b6f094",
@@ -559,8 +559,8 @@
       "reviewed": true,
       "intent": "从轨道移除指定片段并清理所有悬空蒙版与音视频链接引用。",
       "source_span": [
-        636,
-        651
+        642,
+        657
       ],
       "tree_path": "class.ProjectStore::method.removeClipIds",
       "source_hash": "sha256:cf4e0f59d3a4daae9d5fe106375b24bc4f02be9ec8a6594e22455ba8400ee022",
@@ -571,8 +571,8 @@
       "reviewed": true,
       "intent": "将被删片段的蒙版引用置为 { kind: 'none' }（保留输入卡片而非删键）。",
       "source_span": [
-        660,
-        673
+        666,
+        679
       ],
       "tree_path": "class.ProjectStore::method.clearMaskRefs",
       "source_hash": "sha256:b1df4bb160ee933fee3adcd7c8776f818ddf13f3179491d093397d141cb5192d",
@@ -583,8 +583,8 @@
       "reviewed": true,
       "intent": "设置或摘除特效实例外部蒙版引用；写入前拒绝非 SourceClip 目标与成环/超深引用并返回 false。",
       "source_span": [
-        686,
-        718
+        692,
+        724
       ],
       "tree_path": "class.ProjectStore::method.setEffectMaskRef",
       "source_hash": "sha256:7da1ec9b19f4a4e6b324ab52b94a0562144ff50e346572e8d077140a5bf74db6",
@@ -595,8 +595,8 @@
       "reviewed": true,
       "intent": "拖拽期间实时自由移动（允许视觉重叠，支持兼容跨轨并同步锁定音频），不应用重叠策略、只增不减工程时长。",
       "source_span": [
-        732,
-        749
+        738,
+        755
       ],
       "tree_path": "class.ProjectStore::method.liveMoveClip",
       "source_hash": "sha256:e721cf8bcd51e448d403960fe07e279dc26ecd9d9e21eab001cca745dd84011e",
@@ -607,8 +607,8 @@
       "reviewed": true,
       "intent": "拖拽期间实时缩放边界（不碰邻居），左边界不早于可前扩下界并按速度积分同步更新 srcIn，同步锁定音频。",
       "source_span": [
-        752,
-        792
+        758,
+        798
       ],
       "tree_path": "class.ProjectStore::method.liveResizeClip",
       "source_hash": "sha256:5a61f043e3ba400327014e9153e41720954139bf7d289a6fea0346cfe004d01a",
@@ -619,8 +619,8 @@
       "reviewed": true,
       "intent": "松手结算拖拽落点：应用重叠策略、将临时裂段 ID 转为正式 ID 并同步锁定音频；被拒绝返回 false。",
       "source_span": [
-        798,
-        815
+        804,
+        821
       ],
       "tree_path": "class.ProjectStore::method.settlePlacement",
       "source_hash": "sha256:5d1bcb5b2156a84c843eabb130f75c663797da04510388a15b2bfc540d7c1a92",
@@ -631,8 +631,8 @@
       "reviewed": true,
       "intent": "松手结算缩放边界：再次钳制左边界下界，应用重叠策略并同步被裁头邻居与锁定音频的 srcIn。",
       "source_span": [
-        818,
-        849
+        824,
+        855
       ],
       "tree_path": "class.ProjectStore::method.settleResize",
       "source_hash": "sha256:80557654c951f801eb09541808ab537d5e8ab4c1bec7a8df06ca8997f931cb5a",
@@ -643,8 +643,8 @@
       "reviewed": true,
       "intent": "校验将片段移至目标轨道与钳制后的起点是否兼容且符合当前重叠策略（纯预检，不修改工程）。",
       "source_span": [
-        855,
-        863
+        861,
+        869
       ],
       "tree_path": "class.ProjectStore::method.placementAccepted",
       "source_hash": "sha256:719a6f7c88d51833246c95cd19381075517b2c7f11aa6fd150207f86b1d2ae22",
@@ -655,8 +655,8 @@
       "reviewed": true,
       "intent": "将几何计算产出的 lane 写回轨道并把临时 #r 裂段 ID 替换为正式唯一 ID。",
       "source_span": [
-        869,
-        871
+        875,
+        877
       ],
       "tree_path": "class.ProjectStore::method.writeLane",
       "source_hash": "sha256:1eb74880013d7305d1407ecdc0ddb004a0073be11743359af7c74d3e4e0bf905",
@@ -667,8 +667,8 @@
       "reviewed": true,
       "intent": "在指定工程对象中按 ID 查找片段及其所属轨道，未找到返回 null。",
       "source_span": [
-        875,
-        881
+        881,
+        887
       ],
       "tree_path": "class.ProjectStore::method.findClipIn",
       "source_hash": "sha256:17e738ce0de60853fcba994091c165be63a47bd165f072e9b61e84c307801e0c",
@@ -679,8 +679,8 @@
       "reviewed": true,
       "intent": "原地将音频片段起止时间与 srcIn（钳制 ≥ 0）对齐到对应视频片段。",
       "source_span": [
-        884,
-        889
+        890,
+        895
       ],
       "tree_path": "class.ProjectStore::method.mirrorVideoGeometry",
       "source_hash": "sha256:133a5e5625277f4706595deec2658ad8d0dc9e98d278981741361353b93aef76",
@@ -691,8 +691,8 @@
       "reviewed": true,
       "intent": "将锁定到指定视频片段的音频同步拉齐起止时间与 srcIn。",
       "source_span": [
-        898,
-        907
+        904,
+        913
       ],
       "tree_path": "class.ProjectStore::method.syncLockedAudio",
       "source_hash": "sha256:918233842b1131249dc6860fb49b1e61c6e0ac846d0ae2a21fc843796b2f45ad",
@@ -703,8 +703,8 @@
       "reviewed": true,
       "intent": "按 canHost 将片段上/下移至相邻兼容轨道并结算落位，显式区分无兼容轨（no-track）与目标被阻挡（blocked）。",
       "source_span": [
-        918,
-        936
+        924,
+        942
       ],
       "tree_path": "class.ProjectStore::method.shiftClipTrack",
       "source_hash": "sha256:ac84d1b9b4136daf3106387ba88a4783cbc3fb24043b332b2f31416b3b02510b",
@@ -715,8 +715,8 @@
       "reviewed": true,
       "intent": "设置工程时长（秒），下限钳制为 0.1。",
       "source_span": [
-        945,
-        949
+        951,
+        955
       ],
       "tree_path": "class.ProjectStore::method.setDuration",
       "source_hash": "sha256:02bcd64bc897e0e63bb637da4766f9271b35aa6a8789e920bddc5d99151bf648",
@@ -727,8 +727,8 @@
       "reviewed": true,
       "intent": "修改工程名称（修剪并截断至 120 字符），空串或未变化时不提交。",
       "source_span": [
-        952,
-        958
+        958,
+        964
       ],
       "tree_path": "class.ProjectStore::method.setProjectName",
       "source_hash": "sha256:2d12452ab4635cb15cbcaf6e6102adec58adadf665aba1e0e2307bc8ae0fa4de",
@@ -739,8 +739,8 @@
       "reviewed": true,
       "intent": "将工程时长收齐到所有片段最晚结束时刻（内容为空保底 0.1 秒）。",
       "source_span": [
-        961,
-        967
+        967,
+        973
       ],
       "tree_path": "class.ProjectStore::method.fitDurationToContent",
       "source_hash": "sha256:1b1623558e4ff46486bbd2484b12c559c21019a7cd1ff4f8280e92fd040641ec",
@@ -751,8 +751,8 @@
       "reviewed": true,
       "intent": "设置工程分辨率并约束为不小于 16 的偶数宽高。",
       "source_span": [
-        977,
-        983
+        983,
+        989
       ],
       "tree_path": "class.ProjectStore::method.setResolution",
       "source_hash": "sha256:4177d36297e15a130a09a5187188b01ac38b1a43ac5e1e2a0988252d5425245d",
@@ -763,8 +763,8 @@
       "reviewed": true,
       "intent": "设置工程帧率（钳制在 [1, 240] 且保留两位小数）。",
       "source_span": [
-        995,
-        1001
+        1001,
+        1007
       ],
       "tree_path": "class.ProjectStore::method.setFps",
       "source_hash": "sha256:bfb7a0990295a7afb06d5969a06aa24047a986e6da39d87b25622068145c46a5",
@@ -775,8 +775,8 @@
       "reviewed": true,
       "intent": "在 at 秒切分片段：非锚拍曲线按切点拆分并在右半补边界 key、锚拍曲线原样复制、text 源深拷贝 doc 防共享引用、音视频右半按积分推进 srcIn，并联动切分锁定音频。",
       "source_span": [
-        1012,
-        1085
+        1018,
+        1091
       ],
       "tree_path": "class.ProjectStore::method.splitClipAt",
       "source_hash": "sha256:a47432e4f3d005ff16e145c9c412324968e2a97ab8897f7a6ae34d3eb34035e8",
@@ -787,8 +787,8 @@
       "reviewed": true,
       "intent": "跟随视频切分同步切分锁定音频片段，重置淡变与局部曲线并重新双向关联到右半段视频。",
       "source_span": [
-        1095,
-        1130
+        1101,
+        1136
       ],
       "tree_path": "class.ProjectStore::method.splitLockedAudio",
       "source_hash": "sha256:53cf8c9f56eb91ff62393e115322c404752b8905c78704f63913750aa2c646c5",
@@ -799,8 +799,8 @@
       "reviewed": true,
       "intent": "在撤销提交内就地修改指定 ID 片段。",
       "source_span": [
-        1134,
-        1139
+        1140,
+        1145
       ],
       "tree_path": "class.ProjectStore::method.updateClip",
       "source_hash": "sha256:3f90f4073f876f9aa959347b2f0929fe8ac8d4330d153ce7bd792a8956e1ac65",
@@ -811,8 +811,8 @@
       "reviewed": true,
       "intent": "ID 去重后在一笔撤销内批量修改多条片段。",
       "source_span": [
-        1151,
-        1160
+        1157,
+        1166
       ],
       "tree_path": "class.ProjectStore::method.updateClips",
       "source_hash": "sha256:a1fe3d1f2f1a8740aa30391384e9aa0fca862ecdab82a680366163c724c8310b",
@@ -823,8 +823,8 @@
       "reviewed": true,
       "intent": "在一笔撤销内从 tracks[0]（最前景）插入多条字幕视觉轨，并在 extendTo 超出当前时长时延长工程。",
       "source_span": [
-        1172,
-        1193
+        1178,
+        1199
       ],
       "tree_path": "class.ProjectStore::method.addSubtitleTracks",
       "source_hash": "sha256:ea4fed38c1444e5f93cf84df7cd178511c14a6d7c613db8f66a53b1b19f5a39d",
@@ -835,8 +835,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        1196,
-        1198
+        1202,
+        1204
       ],
       "tree_path": "class.ProjectStore::method.addSubtitleTrack",
       "source_hash": "sha256:1652adebf8643268c308d9d7ade4a2127354519ba7371779e59fd786c601ee33",
@@ -847,8 +847,8 @@
       "reviewed": true,
       "intent": "收集工程所有轨道上的片段返回新数组。",
       "source_span": [
-        1203,
-        1207
+        1209,
+        1213
       ],
       "tree_path": "class.ProjectStore::method.allClips",
       "source_hash": "sha256:ad54d328371291b6b5fb7f7075883751fc7189854638ebeef802be31cd7bc486",
@@ -859,8 +859,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        1210,
-        1212
+        1216,
+        1218
       ],
       "tree_path": "class.ProjectStore::method.modulatorRefsOf",
       "source_hash": "sha256:ace030a85c17ec3f1ae595a41734b78a7b1626341b8805cacdec5cd856d39641",
@@ -871,8 +871,8 @@
       "reviewed": true,
       "intent": "新增工程调制器（整体替换数组以保证快照语义），达到 MAX_MODULATORS 上限时返回 null。",
       "source_span": [
-        1221,
-        1236
+        1227,
+        1242
       ],
       "tree_path": "class.ProjectStore::method.addModulator",
       "source_hash": "sha256:ddfb1b51abb5d88efb51f3d29274ef19cc9d97b5872a3776140f8ee5a09ef915",
@@ -883,8 +883,8 @@
       "reviewed": true,
       "intent": "重命名指定调制器（修剪并截断至 40 字符），空串忽略。",
       "source_span": [
-        1238,
-        1245
+        1244,
+        1251
       ],
       "tree_path": "class.ProjectStore::method.renameModulator",
       "source_hash": "sha256:372ea515c52a33c25966eeae04b1d1b4d008bbea16b43595296dc32f934ede0b",
@@ -895,8 +895,8 @@
       "reviewed": true,
       "intent": "设置指定调制器表达式源码，超长截断至 400 字符。",
       "source_span": [
-        1247,
-        1253
+        1253,
+        1259
       ],
       "tree_path": "class.ProjectStore::method.setModulatorExpr",
       "source_hash": "sha256:10f17637a6c78927a39d32020789f242b75f715e9dfcbb47a096154e974a79f4",
@@ -907,8 +907,8 @@
       "reviewed": true,
       "intent": "若边界均为有限数且不等，按 [min, max] 规范化后提交更新指定调制器的值域。",
       "source_span": [
-        1255,
-        1263
+        1261,
+        1269
       ],
       "tree_path": "class.ProjectStore::method.setModulatorUnit",
       "source_hash": "sha256:6b2a3ae5435032bdc15e54ad47e1ee24388238b39de24fb556f4dfb7e34377d6",
@@ -919,8 +919,8 @@
       "reviewed": true,
       "intent": "在一笔撤销内删除调制器并同步清除所有片段上指向它的调制槽，返回被清除引用列表。",
       "source_span": [
-        1271,
-        1284
+        1277,
+        1290
       ],
       "tree_path": "class.ProjectStore::method.removeModulator",
       "source_hash": "sha256:141ad4c39db2848df9dfc75616e5efcc9babe0f0a645854ae9508ec0226ebff6",
@@ -931,8 +931,8 @@
       "reviewed": true,
       "intent": "为参数绑定调制槽；若存在同 ref 且同 mode 的槽则更新其 gain 而非重复叠加。",
       "source_span": [
-        1292,
-        1308
+        1298,
+        1314
       ],
       "tree_path": "class.ProjectStore::method.bindModulator",
       "source_hash": "sha256:64e33775e446d07f3a6c4a986c7858dc789a93b902e7bb99b9ca0cdfb8ebc2ff",
@@ -943,8 +943,8 @@
       "reviewed": true,
       "intent": "写入或清空片段指定参数的调制槽（不触动共用键空间的曲线），空对象时清理 mods 键。",
       "source_span": [
-        1316,
-        1327
+        1322,
+        1333
       ],
       "tree_path": "class.ProjectStore::method.setClipMods",
       "source_hash": "sha256:6ee759910500c45b2e00efa5974e55ecf11567887b1d254c0f16e4a154af22b0",
@@ -955,8 +955,8 @@
       "reviewed": true,
       "intent": "设置视频片段常速（钳制 0.05..100），清除优先的 curves.speed 并在加速导致可用素材不足时收缩片段长度。",
       "source_span": [
-        1341,
-        1361
+        1347,
+        1367
       ],
       "tree_path": "class.ProjectStore::method.setClipSpeed",
       "source_hash": "sha256:0f3693b5ebdc359aa02f8ed052a9cd28fc2285b4686c8c700d3d2ada917ab568",
@@ -967,8 +967,8 @@
       "reviewed": true,
       "intent": "设置特效影响深度为非负整数并互斥地清除 boundClipId。",
       "source_span": [
-        1370,
-        1381
+        1376,
+        1387
       ],
       "tree_path": "class.ProjectStore::method.setEffectAffectDepth",
       "source_hash": "sha256:819c55715b1de28b3567ffebdec92999810a17e796be546b2b9c0b94c00f94fd",
@@ -979,8 +979,8 @@
       "reviewed": true,
       "intent": "同步平移片段中所有锚定到拍的关键帧曲线并更新 keySyncAt，无锚拍曲线时不入栈返回 0。",
       "source_span": [
-        1397,
-        1410
+        1403,
+        1416
       ],
       "tree_path": "class.ProjectStore::method.syncClipKeyframes",
       "source_hash": "sha256:ca750080c09d4d2c7ae29af4350b1c3dc4c39f9694e375c32f0e6c5f1ed72038",
@@ -991,8 +991,8 @@
       "reviewed": true,
       "intent": "设置或解除特效绑定目标片段并互斥地清除 affectDepth。",
       "source_span": [
-        1412,
-        1423
+        1418,
+        1429
       ],
       "tree_path": "class.ProjectStore::method.setEffectBoundClip",
       "source_hash": "sha256:256d70c8fcbc3e0d4a5dde39e07e06f5b5e1fe985d1dbbbc3edf9d55401769b4",
@@ -1003,8 +1003,8 @@
       "reviewed": true,
       "intent": "设置工程重叠策略并提交撤销记录。",
       "source_span": [
-        1425,
-        1429
+        1431,
+        1435
       ],
       "tree_path": "class.ProjectStore::method.setOverlapBehavior",
       "source_hash": "sha256:06782691f64d2844544c618f23c4b1ddef437c86eca8608b220e746b7e52b7e9",
@@ -1015,8 +1015,8 @@
       "reviewed": true,
       "intent": "在视觉轨中定位指定 ID 的 source 片段及其下标；非视觉轨、缺失或非 source 片段返回 null。",
       "source_span": [
-        1438,
-        1447
+        1444,
+        1453
       ],
       "tree_path": "class.ProjectStore::method.transitionHost",
       "source_hash": "sha256:9030711dc014288a25ea77ef2447fcf15585d38bb4ebe7ec4f0c0b9a4c9d9f25",
@@ -1027,8 +1027,8 @@
       "reviewed": true,
       "intent": "设置或清除视觉源片段出入场转场，并在边界最大可用时长内钳制 duration。",
       "source_span": [
-        1455,
-        1477
+        1461,
+        1483
       ],
       "tree_path": "class.ProjectStore::method.setTransition",
       "source_hash": "sha256:956db92a894ed50865e31f023d07600fb36610b9698bd0c97cdae05724f96517",
@@ -1039,8 +1039,8 @@
       "reviewed": true,
       "intent": "设置视觉源片段出场转场并按边界上限钳制时长。",
       "source_span": [
-        1479,
-        1486
+        1485,
+        1492
       ],
       "tree_path": "class.ProjectStore::method.setTransitionOut",
       "source_hash": "sha256:d39e2efbae3c4cd3ba2ef27d3e42f9a7918f196771b7da5439a1b13538a7fb4c",
@@ -1051,8 +1051,8 @@
       "reviewed": true,
       "intent": "设置视觉源片段入场转场并按边界上限钳制时长。",
       "source_span": [
-        1488,
-        1495
+        1494,
+        1501
       ],
       "tree_path": "class.ProjectStore::method.setTransitionIn",
       "source_hash": "sha256:072648de1a57a7fa79a3b0ddd879545c2b02812bb7d4c7b1389f2c0054706748",
@@ -1063,8 +1063,8 @@
       "reviewed": true,
       "intent": "清除视觉源片段出场转场。",
       "source_span": [
-        1497,
-        1499
+        1503,
+        1505
       ],
       "tree_path": "class.ProjectStore::method.clearTransitionOut",
       "source_hash": "sha256:c221749d195e073c7d98394d22f1696ca580caea41987a0b3f9e0759703e193a",
@@ -1075,8 +1075,8 @@
       "reviewed": true,
       "intent": "清除视觉源片段入场转场。",
       "source_span": [
-        1501,
-        1503
+        1507,
+        1509
       ],
       "tree_path": "class.ProjectStore::method.clearTransitionIn",
       "source_hash": "sha256:f7c9199faf832bdd78d4700a4b83491e7c64eb1a5f68bfeb67ce1cf1a8910523",
@@ -1087,8 +1087,8 @@
       "reviewed": true,
       "intent": "按当前边界可用上限钳制并更新转场时长。",
       "source_span": [
-        1506,
-        1516
+        1512,
+        1522
       ],
       "tree_path": "class.ProjectStore::method.setTransitionDuration",
       "source_hash": "sha256:76a6b018ef6032d9e9cc03ad8d5242bf897785df0786d4bf41461432589d52b7",
@@ -1099,8 +1099,8 @@
       "reviewed": true,
       "intent": "定位源片段的出画或入画转场引用，存在时在提交事务内原地执行回调修改。",
       "source_span": [
-        1519,
-        1532
+        1525,
+        1538
       ],
       "tree_path": "class.ProjectStore::method.updateTransition",
       "source_hash": "sha256:4381209058e0ebd13df3b4a747a5e9400cea9eb65050bf06129e3be9d124f0c7",
@@ -1111,8 +1111,8 @@
       "reviewed": true,
       "intent": "仅修改素材展示名（不触及磁盘原名或已存在片段 label）；空名或未变时不写库。",
       "source_span": [
-        1547,
-        1555
+        1553,
+        1561
       ],
       "tree_path": "class.ProjectStore::method.renameAsset",
       "source_hash": "sha256:88c9249e58bc84972af8d0e3f6b0febc979b33012b0fa78f072a120010a29ad9",
@@ -1123,8 +1123,8 @@
       "reviewed": true,
       "intent": "新增或更新素材预剪辑范围；新建或原无激活项时自动将该范围设为激活。",
       "source_span": [
-        1560,
-        1572
+        1566,
+        1578
       ],
       "tree_path": "class.ProjectStore::method.setAssetRange",
       "source_hash": "sha256:e7f1bdc2140077cef325afd58489465cbe7b6e5689ba5951c7906b71bf3e4e72",
@@ -1135,8 +1135,8 @@
       "reviewed": true,
       "intent": "移除预剪辑范围并在需要时顺延或清理 activeRangeId。",
       "source_span": [
-        1574,
-        1585
+        1580,
+        1591
       ],
       "tree_path": "class.ProjectStore::method.removeAssetRange",
       "source_hash": "sha256:0274fe9b55f79198a40a9d45a7fa053f89353844bcc687b54d32ec957d2c7de2",
@@ -1147,8 +1147,8 @@
       "reviewed": true,
       "intent": "设置素材激活预剪辑范围；rangeId 不存在或为 null 时删除 activeRangeId。",
       "source_span": [
-        1587,
-        1594
+        1593,
+        1600
       ],
       "tree_path": "class.ProjectStore::method.setActiveRange",
       "source_hash": "sha256:be93662ae799010135dfd871a66ec952941aa31de4bae800392b4384722ddf14",
@@ -1159,8 +1159,8 @@
       "reviewed": true,
       "intent": "设置或清除（传 null 时删键）素材的含音轨标记 hasAudio。",
       "source_span": [
-        1597,
-        1604
+        1603,
+        1610
       ],
       "tree_path": "class.ProjectStore::method.setAssetHasAudio",
       "source_hash": "sha256:806773be54d44ecb0ce70be7ebd95384d834454390a097685c6216378d6799e7",
@@ -1171,8 +1171,8 @@
       "reviewed": true,
       "intent": "在一笔撤销内将视频内嵌音轨分离到新建音频轨并静音原内嵌音轨、建立双向锁定链接；已分离则返回既有音频 ID。",
       "source_span": [
-        1617,
-        1664
+        1623,
+        1670
       ],
       "tree_path": "class.ProjectStore::method.detachVideoAudio",
       "source_hash": "sha256:9c9ea849bedae27a6f6df451239cadc27a02888191c89bab80f77513c757041d",
@@ -1183,8 +1183,8 @@
       "reviewed": true,
       "intent": "切换分离音频与源视频的锁定关系；锁定时立即对齐视频几何与 srcIn。",
       "source_span": [
-        1670,
-        1689
+        1676,
+        1695
       ],
       "tree_path": "class.ProjectStore::method.setAudioLocked",
       "source_hash": "sha256:e9460c311456c637ea31cda5214a29da92a55fbd788ba647937799c83118187e",
@@ -1195,8 +1195,8 @@
       "reviewed": true,
       "intent": "设置音频或视频内嵌音轨静态 dB 增益（钳制 [-60, +12]，0 dB 时删键）。",
       "source_span": [
-        1692,
-        1702
+        1698,
+        1708
       ],
       "tree_path": "class.ProjectStore::method.setClipGainDb",
       "source_hash": "sha256:4bd0c1a683ccd9c2be97338837a7e61c82185d0395db76f7ef0689909ae3cc00",
@@ -1207,8 +1207,8 @@
       "reviewed": true,
       "intent": "设置音频或视频内嵌音轨渐入/渐出并钳制总和不超片段时长（归零删键）。",
       "source_span": [
-        1705,
-        1731
+        1711,
+        1737
       ],
       "tree_path": "class.ProjectStore::method.setClipAudioFade",
       "source_hash": "sha256:42c2942ab622422299ddbdb3369c30536e57cfc1d42268537bb0d45d9cc627ae",
@@ -1219,8 +1219,8 @@
       "reviewed": true,
       "intent": "设置视频片段内嵌音轨静音标记（非视频源忽略），取消静音时置为 undefined。",
       "source_span": [
-        1734,
-        1740
+        1740,
+        1746
       ],
       "tree_path": "class.ProjectStore::method.setVideoAudioMuted",
       "source_hash": "sha256:e823a5f9958f50b27ff333df3293c61404269f74184990d4e747a3b655c82ca1",
@@ -1231,8 +1231,8 @@
       "reviewed": true,
       "intent": "局部更新工程拍网格并提交撤销记录。",
       "source_span": [
-        1742,
-        1746
+        1748,
+        1752
       ],
       "tree_path": "class.ProjectStore::method.setBeatGrid",
       "source_hash": "sha256:2bc1396e599734e2398f0e481a5c4531df929e489a8dc7f84acda81db68ef1d1",
@@ -1243,8 +1243,8 @@
       "reviewed": true,
       "intent": "清洗并整表替换手动节奏点，内容无变化时不入撤销栈。",
       "source_span": [
-        1757,
-        1764
+        1763,
+        1770
       ],
       "tree_path": "class.ProjectStore::method.setBeatMarks",
       "source_hash": "sha256:1208f5aa72bb45ab90f3c4be6f311c2e818f6dd1086b3c888580469f7c42d2bd",
@@ -1255,8 +1255,8 @@
       "reviewed": true,
       "intent": "新增画面批注并保持 issues 按 start 升序。",
       "source_span": [
-        1774,
-        1781
+        1780,
+        1787
       ],
       "tree_path": "class.ProjectStore::method.addIssue",
       "source_hash": "sha256:a89df4db3c295f0ed32ad862cb30dbc3e70f1fd40fe45360a205fa676660fbb1",
@@ -1267,8 +1267,8 @@
       "reviewed": true,
       "intent": "更新批注矩形、时间段、颜色与注释并重新按 start 排序；无变化返回 false 且不入栈。",
       "source_span": [
-        1784,
-        1825
+        1790,
+        1831
       ],
       "tree_path": "class.ProjectStore::method.updateIssue",
       "source_hash": "sha256:371e2318cd3e1cf47700a58550f72eab8d165bcc8a7eebb666fd8bdbfa31deec",
@@ -1279,8 +1279,8 @@
       "reviewed": true,
       "intent": "按 ID 删除指定批注并提交撤销记录。",
       "source_span": [
-        1828,
-        1832
+        1834,
+        1838
       ],
       "tree_path": "class.ProjectStore::method.removeIssue",
       "source_hash": "sha256:e131bdf3241ce7294ed502fcd5c3a5a74ce9f894ca5b5a7ea15c1982043f0c4f",
@@ -1291,8 +1291,8 @@
       "reviewed": true,
       "intent": "清空全部或指定 ID 集合的批注，返回实际删除条数（0 条不入栈）。",
       "source_span": [
-        1838,
-        1847
+        1844,
+        1853
       ],
       "tree_path": "class.ProjectStore::method.clearIssues",
       "source_hash": "sha256:7fe66c12582e74e6775d33f8bb4c1b33c8bbad92e35de90627e3b1c98084f874",
@@ -1303,8 +1303,8 @@
       "reviewed": true,
       "intent": "新增段落标记并保持 sections 按 start 升序。",
       "source_span": [
-        1858,
-        1869
+        1864,
+        1875
       ],
       "tree_path": "class.ProjectStore::method.addSection",
       "source_hash": "sha256:048e40d42c9d580dcee16c293687a35da5ee4c2779ec19e15a3192d1685409e1",
@@ -1315,8 +1315,8 @@
       "reviewed": true,
       "intent": "手势拖拽期间实时移动段落（不入撤销栈）、去除 auto 标记并保持排序。",
       "source_span": [
-        1875,
-        1885
+        1881,
+        1891
       ],
       "tree_path": "class.ProjectStore::method.liveMoveSection",
       "source_hash": "sha256:c95b167f748a4e0fb8c3d49bc4246f2735568ba27220758e2a20d840e715d577",
@@ -1327,8 +1327,8 @@
       "reviewed": true,
       "intent": "提交移动段落起点（不小于 0）并摘除 auto 标记，保持 sections 升序，未找到或未变返回 false。",
       "source_span": [
-        1894,
-        1908
+        1900,
+        1914
       ],
       "tree_path": "class.ProjectStore::method.moveSection",
       "source_hash": "sha256:d5b1cd5b50bb8bc972316aa78fb5b7deee68a588bae33f3a7918d744971c0852",
@@ -1339,8 +1339,8 @@
       "reviewed": true,
       "intent": "重命名段落（空名忽略，最长 60 字）并摘除 auto 标记。",
       "source_span": [
-        1910,
-        1920
+        1916,
+        1926
       ],
       "tree_path": "class.ProjectStore::method.renameSection",
       "source_hash": "sha256:a92ea86e9819f56dcf3cfa34ac01fd4041a152bdf5357de06e933966c497a077",
@@ -1351,8 +1351,8 @@
       "reviewed": true,
       "intent": "按 ID 删除指定段落标记并提交撤销记录。",
       "source_span": [
-        1922,
-        1926
+        1928,
+        1932
       ],
       "tree_path": "class.ProjectStore::method.removeSection",
       "source_hash": "sha256:57732c77c75d83c9e753251b03e0f3770bb7ce0c5708d7b04193d670058f48b1",
@@ -1363,8 +1363,8 @@
       "reviewed": true,
       "intent": "幂等地用新分析结果替换全部 source==='auto' 段落，完整保留手动段落并跳过同秒自动边界，返回变更统计。",
       "source_span": [
-        1938,
-        1975
+        1944,
+        1981
       ],
       "tree_path": "class.ProjectStore::method.replaceAutoSections",
       "source_hash": "sha256:26440c3d2573db71113a234ef5b2762535a78904a3c9776b689d70ac95e38fdf",
@@ -1375,8 +1375,8 @@
       "reviewed": true,
       "intent": "在 t 处切分段落（插入新起点并继承颜色、摘除原段 auto 标记）；落在段外或距两端不足 MIN_SECTION_GAP 返回 null。",
       "source_span": [
-        1988,
-        2006
+        1994,
+        2012
       ],
       "tree_path": "class.ProjectStore::method.splitSection",
       "source_hash": "sha256:15dd8363c63dbe25b120628e057b25d3463736c0f50418237be79906f3705f7b",
@@ -1387,8 +1387,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        2009,
-        2011
+        2015,
+        2017
       ],
       "tree_path": "class.ProjectStore::method.canSplitSection",
       "source_hash": "sha256:5aac2332d02f6aa164a1a1a8f5727211a6bdf7258731fc213b680ed96310ac1c",
@@ -1399,8 +1399,8 @@
       "reviewed": true,
       "intent": "计算段落切分点并校验两侧留足 MIN_SECTION_GAP，不满足返回 null。",
       "source_span": [
-        2014,
-        2023
+        2020,
+        2029
       ],
       "tree_path": "class.ProjectStore::method.splitPoint",
       "source_hash": "sha256:72b1b5dd2b2f3c0ffd113a255e1aa61af9571d2349d91825615dcd639308685b",
@@ -1411,8 +1411,8 @@
       "reviewed": true,
       "intent": "手势期间实时更新音频淡变，钳制总和不超片段时长并触发 touch。",
       "source_span": [
-        2034,
-        2041
+        2040,
+        2047
       ],
       "tree_path": "class.ProjectStore::method.liveSetFade",
       "source_hash": "sha256:cad5ff2b36148cd4a5e68f34e9dd33f3b75a22ba8aed6094200d372b3d041605",
@@ -1423,8 +1423,8 @@
       "reviewed": true,
       "intent": "单笔撤销更新音频单侧淡变，钳制总和不超片段时长且归零删键。",
       "source_span": [
-        2047,
-        2058
+        2053,
+        2064
       ],
       "tree_path": "class.ProjectStore::method.setFade",
       "source_hash": "sha256:8d744971b02fe28924fb52ac0b6fd4f33ca1b59ad192eee4fb93185b10483b04",
@@ -1435,8 +1435,8 @@
       "reviewed": true,
       "intent": "在一笔撤销内按 in → out 顺序更新音频淡变，钳制总和不超片段时长且归零删键。",
       "source_span": [
-        2067,
-        2077
+        2073,
+        2083
       ],
       "tree_path": "class.ProjectStore::method.setFades",
       "source_hash": "sha256:4bc781d4a32fdfc30ee6f87c3a2121db709f76c2da9fa53b7368047f2da45864",
@@ -1447,8 +1447,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        2081,
-        2083
+        2087,
+        2089
       ],
       "tree_path": "class.ProjectStore::method.serialize",
       "source_hash": "sha256:6506c019f96196bc492883ffb6f82b533c6436101a3eda7d22c9daad051d38b1",
@@ -1459,8 +1459,8 @@
       "reviewed": true,
       "intent": "以可撤销提交方式替换当前工程内容。",
       "source_span": [
-        2085,
-        2089
+        2091,
+        2095
       ],
       "tree_path": "class.ProjectStore::method.loadFrom",
       "source_hash": "sha256:5312758781ab8008939d7616fcc18c6e5009e9dacb5406e59e9336521fefd161",
@@ -1469,13 +1469,13 @@
     {
       "item": "ProjectStore.replaceProject",
       "reviewed": true,
-      "intent": "整份切换工程（打开/新建），深拷贝载入并必须清空命令撤销栈与事务版本状态。",
+      "intent": "整份切换工程（打开/新建），深拷贝载入并清空命令撤销栈与全部未决事务状态。",
       "source_span": [
-        2099,
-        2104
+        2105,
+        2110
       ],
       "tree_path": "class.ProjectStore::method.replaceProject",
-      "source_hash": "sha256:dc3b35133738d7264eba3cbf106471de1ab34aedb93b6ec5cc9615abd95f0303",
+      "source_hash": "sha256:a7706f089b008eaa35e354a44056f694e560985fc15760da40c91887bb0db14b",
       "source_anchor": "  replaceProject(project: Project): void {"
     },
     {
@@ -1483,8 +1483,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        2109,
-        2111
+        2115,
+        2117
       ],
       "tree_path": "fn.isSourceClip",
       "source_hash": "sha256:cd5ebc5816fb0bbc1a69da25d6bc22aecae8bc3c6532a49f06d6da2704650d52",
@@ -1495,8 +1495,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        2113,
-        2115
+        2119,
+        2121
       ],
       "tree_path": "fn.isEffectClip",
       "source_hash": "sha256:bd1bfa7851966f3aeb474b04afcb7be28459b994827fe385b2bd80653e8f0ebe",
@@ -1507,8 +1507,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        2117,
-        2119
+        2123,
+        2125
       ],
       "tree_path": "fn.isAudioClip",
       "source_hash": "sha256:86f8c520fc742c2a9cd9798919c7c38956f9228cbb8154dc2f252b1fbd079c98",

@@ -32,8 +32,8 @@
       "reviewed": true,
       "intent": "从 ./<id>/<file> 形状的 glob 路径提取范例目录 id，格式不匹配时返回 null。",
       "source_span": [
-        21,
-        27
+        33,
+        39
       ],
       "tree_path": "fn.demoIdFromPath",
       "source_hash": "sha256:435c1c90e6c95ffe7ad35629f5596de3a4a5d4fd05f6178e9e9b896bae05ab73",

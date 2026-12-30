@@ -8,8 +8,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        45,
-        50
+        46,
+        51
       ],
       "tree_path": "interface.PluginDraft",
       "source_hash": "sha256:162f3afca63e62c2a21fd4c303f58efe69cdab43ee601191ab52d24fa7a0883c",
@@ -20,8 +20,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        52,
-        52
+        53,
+        53
       ],
       "tree_path": "type.DraftStore",
       "source_hash": "sha256:dac228f6ded5fffa47c3699468071a29ee3e41b3f9e203d5b2378c498aa49f3d",
@@ -32,8 +32,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        58,
-        58
+        59,
+        59
       ],
       "tree_path": "type.SourceReader",
       "source_hash": "sha256:dd0fbf10441d6cebb27696c8f01bcb19894be4a5fe09838b96fafeee262bad6d",
@@ -44,8 +44,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        60,
-        64
+        61,
+        65
       ],
       "tree_path": "interface.PluginSourceRef",
       "source_hash": "sha256:3ac1c4164afc575f5bf99c34b516fc2ea91208aeb4c5012211641e5202af0910",
@@ -56,8 +56,8 @@
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        66,
-        68
+        67,
+        69
       ],
       "tree_path": "fn.encode",
       "source_hash": "sha256:1ce362bcef86b8a632aa2dfebff103ed195c6dfc9de24ad56f54e53af0a14702",
@@ -68,8 +68,8 @@
       "reviewed": true,
       "intent": "合并多组插件问题列表并按 (code, path, detail) 去重，最终按 path 字典序输出。",
       "source_span": [
-        71,
-        83
+        72,
+        84
       ],
       "tree_path": "fn.mergeIssues",
       "source_hash": "sha256:75283c4a82e5fc258c3e2f4d8f9393c5798347d1dc1adb146f680842663d34db",
@@ -80,8 +80,8 @@
       "reviewed": true,
       "intent": "收集指定插件已注册的特效、生成器、排版钩子全限定 id 及宿主 three 代码池引用列表。",
       "source_span": [
-        86,
-        108
+        87,
+        109
       ],
       "tree_path": "fn.qualifiedIds",
       "source_hash": "sha256:e0b7c4e13fe96c3497737b0b97b4be60824e9dff8032013fa7967005ad8d629b",
@@ -92,11 +92,11 @@
       "reviewed": true,
       "intent": "将宿主记录转为含去重问题与模块级 failure 的 PluginInfoView 视图。",
       "source_span": [
-        110,
-        127
+        134,
+        137
       ],
       "tree_path": "fn.infoOf",
-      "source_hash": "sha256:ae5f60cb99300817b347035bc2cc2558ad187b2210d72ab3aecd3c2d32338bb8",
+      "source_hash": "sha256:4baed3c5b2f58cad5a968bd4123fed63a0b7ca9f7d28b20583da0db1ad3e033e",
       "source_anchor": "function infoOf(host: AgentPluginHost, pluginId: string): PluginInfoView | null {"
     },
     {
@@ -104,8 +104,8 @@
       "reviewed": true,
       "intent": "校验插件 id 必须符合合法路径段格式，非法时抛 ControlFailure('invalid-argument')。",
       "source_span": [
-        131,
-        139
+        141,
+        149
       ],
       "tree_path": "fn.sourceId",
       "source_hash": "sha256:76f530e954ea405e09777cdadc94dac54bdd880a4fed3cf63d0a04b7e4b43e0f",
@@ -116,8 +116,8 @@
       "reviewed": true,
       "intent": "按草稿优先、已安装磁盘文件兜底的顺序解析插件源码及来源标记，都不存在时抛 not-found。",
       "source_span": [
-        148,
-        165
+        158,
+        175
       ],
       "tree_path": "fn.resolveSource",
       "source_hash": "sha256:9e3bc3c36c24bf984d5900e3855f411eb603e83d7e8d7097105978cd93565d92",
@@ -126,13 +126,13 @@
     {
       "item": "tryPlugin",
       "reviewed": true,
-      "intent": "先将源码写入草稿但不执行，confirm !== true 时在执行前拦截抛 needs-approval；确认后载入宿主并等待同步着色器校验，按清单 id 迁移草稿并返回注册结果与 failure。",
+      "intent": "先将源码写入草稿但不执行，按当前 Profile 校验允许的清单块并在 confirm !== true 时拦截抛 needs-approval；确认后载入宿主并等待同步着色器校验，按清单 id 迁移草稿并返回注册结果与 failure。",
       "source_span": [
-        169,
-        274
+        198,
+        304
       ],
       "tree_path": "fn.tryPlugin",
-      "source_hash": "sha256:39792b8c5867404945003e864821ae5592c5859bbcbbb1197d6a19e3fbde3be1",
+      "source_hash": "sha256:870f798c88766bd987dbb6ce5d3f315400194674d1d7605588f2957116edd33a",
       "source_anchor": "export async function tryPlugin(opts: {"
     },
     {
@@ -140,8 +140,8 @@
       "reviewed": true,
       "intent": "按草稿优先、磁盘兜底解析插件源码并分页返回带 1 基行号的文本视图与来源 origin。",
       "source_span": [
-        282,
-        297
+        333,
+        348
       ],
       "tree_path": "fn.viewPlugin",
       "source_hash": "sha256:7d927c840cc81d238fec4471c9a14f9a9860218377223d627b504dc6b0169c73",
@@ -152,8 +152,8 @@
       "reviewed": true,
       "intent": "校验非空并编译正则（空串或非法正则抛 invalid-argument），按草稿优先解析源码并执行行级匹配检索。",
       "source_span": [
-        300,
-        326
+        351,
+        377
       ],
       "tree_path": "fn.grepPlugin",
       "source_hash": "sha256:b58688ab40a435e3663447bed48dc6bcccd8d737803eb3075812d147a813a5ec",
@@ -164,8 +164,8 @@
       "reviewed": true,
       "intent": "在解析到的源码上执行唯一字面量替换，仅更新内存草稿而不执行或写盘；空串、无变化、未命中或歧义多命中均映射为对应 ControlFailure。",
       "source_span": [
-        332,
-        375
+        383,
+        426
       ],
       "tree_path": "fn.editPlugin",
       "source_hash": "sha256:84739a303c21ae763928f9e293f8e0ab4a3a8fe91b25d659f3b48216e1a280ba",
@@ -176,8 +176,8 @@
       "reviewed": true,
       "intent": "按草稿优先解析插件源码并执行纯静态语法/导入/导出检查，绝不执行插件代码。",
       "source_span": [
-        378,
-        384
+        429,
+        435
       ],
       "tree_path": "fn.checkPlugin",
       "source_hash": "sha256:4c70ccd635ed08e4548f87408ff6fce570319a036607a1c70b0f1df984e77625",
@@ -188,8 +188,8 @@
       "reviewed": true,
       "intent": "=self-doc",
       "source_span": [
-        388,
-        398
+        439,
+        449
       ],
       "tree_path": "interface.InstallResult",
       "source_hash": "sha256:f5ade09d163a2c0417536aeffc4335eb7441a2017ab0ddaf43d844f87758ce93",
@@ -198,13 +198,13 @@
     {
       "item": "installPlugin",
       "reviewed": true,
-      "intent": "校验内存草稿存在且同步着色器校验状态为 ok/partial，未显式确认抛 needs-approval、无工程目录抛 no-project；仅在写盘持久化成功后标记已落盘并返回限定 id 列表。",
+      "intent": "按当前 Profile 与指定作用域校验并确认持久化试挂成功的插件草稿，未确认时返回 needs-approval。",
       "source_span": [
-        400,
-        453
+        451,
+        520
       ],
       "tree_path": "fn.installPlugin",
-      "source_hash": "sha256:8285af6e349a5baf9eea8984e9dd7388c4fa77f583d2e89ad1a68a5205283956",
+      "source_hash": "sha256:8719e36f7ee9483c7d61dbfc7ef72bbe93bae9034a93c594a31bee9dd95412c3",
       "source_anchor": "export async function installPlugin(opts: {"
     },
     {
@@ -212,8 +212,8 @@
       "reviewed": true,
       "intent": "删除内存草稿；仅当该插件未写盘持久化（无 fileName）时同步从宿主卸载。",
       "source_span": [
-        457,
-        470
+        524,
+        537
       ],
       "tree_path": "fn.discardPlugin",
       "source_hash": "sha256:316ab62d216828149b7fa5ade18a8833b297701e3a8bd126c2abbc7afdedbef3",
@@ -222,34 +222,34 @@
     {
       "item": "removePlugin",
       "reviewed": true,
-      "intent": "校验插件存在于宿主或草稿区后（均无则抛 not-found），清除内存草稿并执行卸载与磁盘文件删除。",
+      "intent": "按指定作用域（project/global）移除插件与草稿并调用对应持久化删除回调。",
       "source_span": [
-        472,
-        485
+        539,
+        563
       ],
       "tree_path": "fn.removePlugin",
-      "source_hash": "sha256:e31948fcd19bf372f623a9d1cb07a9e63d668468a9391f9382c80074365a11b2",
+      "source_hash": "sha256:3a983139e74135218b86dfab5988ddef00294ead042683324bd8d0cf40a30914",
       "source_anchor": "export async function removePlugin(opts: {"
     },
     {
       "item": "listPlugins",
       "reviewed": true,
-      "intent": "汇总宿主当前已加载插件列表并附加控制平面内存草稿标记。",
+      "intent": "按指定作用域（project/global）列出插件及草稿标记。",
       "source_span": [
-        487,
-        495
+        565,
+        580
       ],
       "tree_path": "fn.listPlugins",
-      "source_hash": "sha256:f858b631d9f2fdab3cdbdd74a986a0032939c778c76db839d49c5abd01d0fd3e",
-      "source_anchor": "export function listPlugins(host: AgentPluginHost | null, drafts: DraftStore): PluginInfoView[] {"
+      "source_hash": "sha256:fc328528220f03e80c80ffa5f18183172637ab9bb5dc22cf784f9cba526a1a44",
+      "source_anchor": "export function listPlugins("
     },
     {
       "item": "draftSource",
       "reviewed": true,
       "intent": "=trivial",
       "source_span": [
-        498,
-        500
+        583,
+        585
       ],
       "tree_path": "fn.draftSource",
       "source_hash": "sha256:ad9d1833f6c1f4e34ebabcedbcd1a227b3cadbd65680f511006fc3d5e730bc0a",

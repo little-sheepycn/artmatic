@@ -114,13 +114,13 @@
     {
       "item": "NodeFs",
       "reviewed": true,
-      "intent": "桌面宿主受限本机路径文件系统契约：所有路径须落入用户选中或经 admitRoot 准入的根目录；read 缺失返回 null；写入须经临时文件原子重命名落盘。",
+      "intent": "桌面宿主受限本机路径文件系统契约：所有路径须落入用户选中、admitRoot 准入或受保护全局插件目录等根目录；read 缺失返回 null；写入须经临时文件原子重命名落盘。",
       "source_span": [
         251,
-        285
+        290
       ],
       "tree_path": "interface.NodeFs",
-      "source_hash": "sha256:b7d274e420aa748963f171e5572b0288f025c5560c22f7bf7bd42eea73c7be82",
+      "source_hash": "sha256:729a28d4a4421995fee823a319c1314844d39d80f590e8e8d85e26808e7a5e75",
       "source_anchor": "export interface NodeFs {"
     }
   ]

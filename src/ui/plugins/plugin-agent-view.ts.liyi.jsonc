@@ -8,8 +8,8 @@
       "reviewed": true,
       "intent": "将插件面板定义中的 Label 名称解析为本地化纯字符串，构造 AgentPluginPanelView。",
       "source_span": [
-        23,
-        31
+        35,
+        43
       ],
       "tree_path": "fn.panelView",
       "source_hash": "sha256:35a47844eab3b2925dc851aad3eee6f7964739adaba90977e2ead2d695faeb74",
@@ -18,13 +18,13 @@
     {
       "item": "actionView",
       "reviewed": true,
-      "intent": "将插件动作定义中的名称、说明、参数标签及枚举选项全部解析为本地化纯字符串，构造 AgentPluginActionView。",
+      "intent": "将插件动作/导出器/导入器参数定义中的名称、说明、标签及枚举选项解析为本地化纯字符串，构造 AgentPluginActionView。",
       "source_span": [
-        33,
-        50
+        45,
+        52
       ],
       "tree_path": "fn.actionView",
-      "source_hash": "sha256:cd92e72aba487d3e5ff37bffc897012823c8a3da9d37c167980f670228d3a290",
+      "source_hash": "sha256:383fc8eac34ca50a502cdce2a3ce3d51cd77d5335d42d4fda3f6a97b504546f1",
       "source_anchor": "function actionView(action: LoadedPlugin['actions'][number]): AgentPluginActionView {"
     },
     {
@@ -32,11 +32,11 @@
       "reviewed": true,
       "intent": "将宿主 LoadedPlugin 转换为不含 Label 结构的纯字符串视图 AgentLoadedPlugin，供 Agent 控制平面只读查询。",
       "source_span": [
-        52,
-        77
+        77,
+        107
       ],
       "tree_path": "fn.agentPluginView",
-      "source_hash": "sha256:601dbdb4330ab666a8ef6eaa85792079ce88bd9a145504415f2ef100bf0006b8",
+      "source_hash": "sha256:f89440614dd24ac42512ce1d1e2b28c297ec9a5ac130c149022153fbe809de68",
       "source_anchor": "export function agentPluginView(p: LoadedPlugin): AgentLoadedPlugin {"
     }
   ]
