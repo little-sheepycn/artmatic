@@ -16,6 +16,7 @@
   import MediaPool from './MediaPool.svelte';
   import { appState } from './app-state.svelte';
   import { importFiles } from './media-import';
+  import { handlePluginImportFile } from './plugins/plugin-import.svelte';
   import { POOL_SORTS, type PoolSort } from './media-pool';
   import { loadPoolPinyin } from './pool-pinyin';
   import { DENSITY } from './tokens';
@@ -56,6 +57,23 @@
   const fileDragging = $derived(fileDragDepth > 0);
 
   const draggingFiles = (dt: DataTransfer | null): boolean => !!dt?.types.includes('Files');
+
+  const pluginImporterAccept = $derived.by(() => {
+    void appState.pluginRevision;
+    const exts = new Set<string>();
+    for (const item of appState.plugins.importersFor(appState.activeProjectId)) {
+      for (const ext of item.importer.extensions) exts.add(ext);
+    }
+    return [...exts].join(',');
+  });
+  let pluginFileInput: HTMLInputElement | undefined = $state();
+
+  async function onPluginFilePicked(e: Event): Promise<void> {
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) await handlePluginImportFile(file);
+  }
 
   function onDragEnter(e: DragEvent): void {
     if (!draggingFiles(e.dataTransfer)) return;
@@ -138,6 +156,22 @@
         <Icon name="images" size={12} />
         {tr('pool.title')}
       </span>
+      {#if pluginImporterAccept}
+        <IconButton
+          icon="puzzle"
+          label={tr('pl.import.title')}
+          size="sm"
+          testid="pool-plugin-import"
+          onclick={() => pluginFileInput?.click()}
+        />
+        <input
+          bind:this={pluginFileInput}
+          type="file"
+          accept={pluginImporterAccept}
+          hidden
+          onchange={(e) => void onPluginFilePicked(e)}
+        />
+      {/if}
       <IconButton
         icon="x"
         label={tr('pool.collapse')}
